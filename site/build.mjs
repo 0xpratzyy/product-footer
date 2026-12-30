@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { examples } from './src/examples.mjs'
 import { board, compare, feet } from './src/shop.mjs'
-import { big } from './src/type.mjs'
+import { big, icon, logo } from './src/type.mjs'
 
 const HOME = 'https://onlyfooters.vercel.app/' // link previews need the whole address
 const site = dirname(fileURLToPath(import.meta.url)), src = join(site, 'src'), dist = join(site, 'dist')
@@ -58,7 +58,7 @@ for (const x of examples) if (!found.includes(x)) console.warn('left out, no suc
 let page = readFileSync(join(src, 'index.html'), 'utf8')
 const parts = {
   examples: found.map(example).join(''), board: board(found), compare, feet,
-  nice: big('nice', 'shoes'), same: big('same site', 'new shoes'), pick: big('pick a pair'), take: big('take them', 'home'),
+  nice: big('nice', 'shoes'), same: big('same site', 'new shoes'), pick: big('pick a pair'), take: big('take them', 'home'), logo,
 }
 page = page.replaceAll('{home}', HOME).replace(/<!--\s*build:(\w+)\s*-->/g, (_, k) => parts[k])
 writeFileSync(join(dist, 'site.css'), faces.join('\n') + '\n' + readFileSync(join(src, 'site.css'), 'utf8'))
@@ -66,5 +66,6 @@ writeFileSync(join(dist, 'site.js'), `const footers = {\n${scripts.join('\n')}\n
 // A new page never runs with an old script or style from the browser's cache.
 const stamp = (f) => `"${f}?v=${createHash('sha256').update(readFileSync(join(dist, f))).digest('hex').slice(0, 8)}"`
 for (const f of ['site.css', 'site.js']) page = page.replace(`"${f}"`, stamp(f))
+writeFileSync(join(dist, 'favicon.svg'), icon)
 writeFileSync(join(dist, 'index.html'), page)
 console.log(`built ${found.length} footers, ${(Buffer.byteLength(page) / 1024).toFixed(0)} KB of HTML`)

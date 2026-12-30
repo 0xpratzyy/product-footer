@@ -3,9 +3,11 @@ const glyphs = {
   A: ['.####.', '##..##', '##..##', '######', '##..##', '##..##', '##..##'],
   C: ['.#####', '##....', '##....', '##....', '##....', '##....', '.#####'],
   E: ['######', '##....', '##....', '#####.', '##....', '##....', '######'],
+  F: ['######', '##....', '##....', '#####.', '##....', '##....', '##....'],
   H: ['##..##', '##..##', '##..##', '######', '##..##', '##..##', '##..##'],
   I: ['##', '##', '##', '##', '##', '##', '##'],
   K: ['##..##', '##.##.', '####..', '###...', '####..', '##.##.', '##..##'],
+  L: ['##....', '##....', '##....', '##....', '##....', '##....', '######'],
   M: ['##....##', '###..###', '########', '##.##.##', '##....##', '##....##', '##....##'],
   N: ['##..##', '###.##', '######', '######', '##.###', '##..##', '##..##'],
   O: ['.####.', '##..##', '##..##', '##..##', '##..##', '##..##', '.####.'],
@@ -14,6 +16,7 @@ const glyphs = {
   S: ['.#####', '##....', '##....', '.####.', '....##', '....##', '#####.'],
   T: ['######', '..##..', '..##..', '..##..', '..##..', '..##..', '..##..'],
   W: ['##....##', '##....##', '##....##', '##.##.##', '########', '###..###', '##....##'],
+  Y: ['##..##', '##..##', '##..##', '.####.', '..##..', '..##..', '..##..'],
   ' ': ['...', '...', '...', '...', '...', '...', '...'],
 }
 
@@ -30,3 +33,24 @@ function line(text) {
 }
 
 export const big = (...lines) => `<span class="sr">${lines.join(' ')}</span>${lines.map(line).join('')}`
+
+// The logo: a boot with OF on its side.
+const boot = [
+  'OOOOOOOOOOOOO...',
+  'OOOOOOOOOOOOO...',
+  'OWWWWWOWWWWWO...',
+  'OWWWWWOWWWWWO...',
+  'OWWOWWOWWOOOO...',
+  'OWWOWWOWWWWOO...',
+  'OWWOWWOWWWWOO...',
+  'OWWWWWOWWOOOOO..',
+  'OWWWWWOWWOOOOOO.',
+  'OOOOOOOOOOOOOOOO',
+  'OOOOOOOOOOOOOOOO',
+  'YYYYYYYYYYYYYYYY',
+  'YYYY..YYYYYYYYYY',
+]
+const blocks = (key, y) => boot.map((row, i) => [...row.matchAll(new RegExp(key + '+', 'g'))].map((m) => `M${m.index} ${y + i}h${m[0].length}v1h-${m[0].length}z`).join('')).join('')
+const paint = (y = 0) => [['O', '#ff7a1a'], ['W', '#fff'], ['Y', '#ffc62b']].map(([key, fill]) => `<path fill="${fill}" d="${blocks(key, y)}"/>`).join('')
+export const logo = `<svg class="mark" viewBox="0 0 16 13" shape-rendering="crispEdges" aria-hidden="true">${paint()}</svg><span class="sr">OnlyFooters</span>${line('onlyfooters')}`
+export const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">${paint(2)}</svg>\n`
