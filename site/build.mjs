@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { examples } from './src/examples.mjs'
 
-const HOME = 'https://product-footer.vercel.app/' // link previews need the whole address
+const HOME = 'https://onlyfooters.vercel.app/' // link previews need the whole address
 const site = dirname(fileURLToPath(import.meta.url)), src = join(site, 'src'), dist = join(site, 'dist')
 const shipped = join(site, '../skills/product-footer/examples')
 rmSync(dist, { recursive: true, force: true })

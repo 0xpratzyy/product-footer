@@ -4,7 +4,7 @@
 
 A free skill for Claude Code, Cursor and Codex. It looks at what you make and builds your footer from it.
 
-**[See the examples](https://product-footer.vercel.app)**
+**[See the examples on OnlyFooters](https://onlyfooters.vercel.app)**
 
 ![Plain footer links move into place and become a video timeline, a game, a song and more](docs/demo.gif)
 
