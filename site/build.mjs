@@ -5,7 +5,8 @@ import { dirname, join, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { examples } from './src/examples.mjs'
-import { feet, sand, walk } from './src/feet.mjs'
+import { board, compare, feet } from './src/shop.mjs'
+import { big } from './src/type.mjs'
 
 const HOME = 'https://onlyfooters.vercel.app/' // link previews need the whole address
 const site = dirname(fileURLToPath(import.meta.url)), src = join(site, 'src'), dist = join(site, 'dist')
@@ -45,7 +46,7 @@ function lift(x) {
 // `is` and `so` are the whole explanation. `plain` is the same links as the grey footer everyone has.
 const example = (x) => `
 <section class="ex" id="${x.key}" aria-labelledby="${x.key}-h">
-  <h2 class="wrap" id="${x.key}-h"><span>${esc(x.is)}</span> ${esc(x.so)}</h2>
+  <h3 class="wrap" id="${x.key}-h" tabindex="-1"><span>${esc(x.is)}</span> ${esc(x.so)}</h3>
   <div class="stage" data-key="${x.key}" data-mid="${x.mid}" style="--bg:${x.bg}"><div class="live">${lift(x)}</div>
     <div class="plain" aria-hidden="true"><div class="plain-in"><div class="plain-name"><b>${esc(x.name)}</b></div>${x.plain.map((col) => `<div class="plain-col">${col.map((l) => `<i>${esc(l)}</i>`).join('')}</div>`).join('')}</div></div>
     <div class="fly" aria-hidden="true"></div>
@@ -55,7 +56,10 @@ const example = (x) => `
 const found = examples.filter((x) => existsSync(join(shipped, x.dir, 'index.html')))
 for (const x of examples) if (!found.includes(x)) console.warn('left out, no such example:', x.dir)
 let page = readFileSync(join(src, 'index.html'), 'utf8')
-const parts = { examples: found.map(example).join(''), feet, sand, walk }
+const parts = {
+  examples: found.map(example).join(''), board: board(found), compare, feet,
+  nice: big('nice', 'shoes'), same: big('same site', 'new shoes'), pick: big('pick a pair'), take: big('take them', 'home'),
+}
 page = page.replaceAll('{home}', HOME).replace(/<!--\s*build:(\w+)\s*-->/g, (_, k) => parts[k])
 writeFileSync(join(dist, 'site.css'), faces.join('\n') + '\n' + readFileSync(join(src, 'site.css'), 'utf8'))
 writeFileSync(join(dist, 'site.js'), `const footers = {\n${scripts.join('\n')}\n}\n` + readFileSync(join(src, 'site.js'), 'utf8'))

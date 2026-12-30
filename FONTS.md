@@ -5,7 +5,6 @@ These fonts come with the examples and the site, as latin subsets. Each is under
 | Font | Copyright |
 |---|---|
 | Archivo | Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) |
-| Caprasimo | Copyright 2023 The Caprasimo Project Authors (https://github.com/docrepair-fonts/caprasimo-fonts) |
 | DM Mono | Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono) |
 | Familjen Grotesk | Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk) |
 | Figtree | Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree) |
