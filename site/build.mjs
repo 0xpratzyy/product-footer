@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs'
 import { dirname, join, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
 import { examples } from './src/examples.mjs'
 
 const HOME = 'https://product-footer.vercel.app/' // link previews need the whole address
@@ -55,7 +56,10 @@ for (const x of examples) if (!found.includes(x)) console.warn('left out, no suc
 let page = readFileSync(join(src, 'index.html'), 'utf8')
 const parts = { examples: found.map(example).join('') }
 page = page.replaceAll('{home}', HOME).replace(/<!--\s*build:(\w+)\s*-->/g, (_, k) => parts[k])
-writeFileSync(join(dist, 'index.html'), page)
 writeFileSync(join(dist, 'site.css'), faces.join('\n') + '\n' + readFileSync(join(src, 'site.css'), 'utf8'))
 writeFileSync(join(dist, 'site.js'), `const footers = {\n${scripts.join('\n')}\n}\n` + readFileSync(join(src, 'site.js'), 'utf8'))
+// A new page never runs with an old script or style from the browser's cache.
+const stamp = (f) => `"${f}?v=${createHash('sha256').update(readFileSync(join(dist, f))).digest('hex').slice(0, 8)}"`
+for (const f of ['site.css', 'site.js']) page = page.replace(`"${f}"`, stamp(f))
+writeFileSync(join(dist, 'index.html'), page)
 console.log(`built ${found.length} footers, ${(Buffer.byteLength(page) / 1024).toFixed(0)} KB of HTML`)
