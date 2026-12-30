@@ -2,64 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>OnlyFooters: nice shoes for your website</title>
+<title>OnlyFooters: make your footer look like your product</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A free skill for Claude Code, Cursor and Codex. It looks at what you make and builds your footer from it.">
 <meta property="og:site_name" content="OnlyFooters">
-<meta property="og:title" content="Nice shoes for your website.">
-<meta property="og:description" content="Your footer is your website’s shoes. A free skill to make a good pair.">
+<meta property="og:title" content="Make your footer look like your product.">
+<meta property="og:description" content="A free skill for Claude Code, Cursor and Codex.">
 <meta property="og:url" content="{home}">
 <meta property="og:image" content="{home}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#3567dc">
+<meta name="theme-color" content="#171717">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/geist-pixel-square.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 </head>
 <body>
+<!-- build:sand -->
+<header class="top wrap"><a class="name" href="#main"><!-- build:logo --></a><a href="https://github.com/0xpratzyy/product-footer">GitHub</a></header>
+
 <main id="main">
-<div class="hero" id="hero">
-  <img class="set" src="shoes/set.webp" width="2016" height="1134" alt="" fetchpriority="high">
-  <header class="top wrap"><a class="name" href="#main"><!-- build:logo --></a><a href="https://github.com/0xpratzyy/product-footer">GitHub</a></header>
-  <div class="stand wrap">
-    <h1 class="big"><!-- build:nice --></h1>
-    <div class="say-it">
-      <p>Your footer is your website’s shoes. This free skill makes it a good pair.</p>
-      <a class="go" href="#get">Get it free</a>
-    </div>
+  <div class="hero wrap">
+    <h1>Make your footer look like your product.</h1>
+    <p>A free skill for Claude Code, Cursor and Codex.</p>
+    <a class="go" href="#get">Get it free</a>
+    <div class="path"><!-- build:walk --></div>
   </div>
-  <div class="pair"><img src="shoes/hero-hightop-11.webp" width="1200" height="720" alt="A pair of orange and purple high-tops built from small blocks" fetchpriority="high"><canvas width="1200" height="720" aria-hidden="true"></canvas></div>
-</div>
 
-<section class="same" aria-labelledby="same-h">
-  <div class="wrap">
-  <h2 class="big" id="same-h"><!-- build:same --></h2>
-  <!-- build:compare -->
-  </div>
-</section>
+  <!-- build:examples -->
 
-<section class="wall" id="board" aria-labelledby="board-h">
-  <div class="wrap">
-    <h2 class="big" id="board-h"><!-- build:pick --></h2>
-    <p>Every shoe is a website. Press one to see its footer.</p>
-    <!-- build:board -->
-  </div>
-  <div id="open"><!-- build:examples --></div>
-</section>
-
-<section class="get" id="get" aria-labelledby="get-h">
-  <div class="wrap">
-    <h2 class="big" id="get-h"><!-- build:take --></h2>
-    <img class="box" src="shoes/prop-shoebox.webp" width="700" height="600" alt="" loading="lazy">
+  <section class="get wrap" id="get" aria-labelledby="get-h">
+    <h2 id="get-h">Get it free.</h2>
     <ol>
       <li><p>Run this in your project.</p><div class="cmd"><code id="cmd">npx skills add 0xpratzyy/product-footer</code><button type="button" id="copy">Copy</button></div></li>
-      <li><p>Then tell Claude Code, Cursor or Codex:</p><p class="say">Make a footer for my site.</p></li>
+      <li><p>Then tell your AI:</p><p class="say">Make a footer for my site.</p></li>
     </ol>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer class="foot">

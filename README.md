@@ -6,7 +6,7 @@ A free skill for Claude Code, Cursor and Codex. It looks at what you make and bu
 
 **[See the examples on OnlyFooters](https://onlyfooters.vercel.app)**
 
-![A pair of block-built high-tops turns around. Then shoes on a pegboard are pressed, and each one opens the footer of a website](docs/demo.gif)
+![Plain footer links move into place and become a video timeline, a game, a song and more](docs/demo.gif)
 
 ## Get it
 
@@ -70,8 +70,6 @@ It finds cut-off words, dead links, links missing on phones, text that's too pal
 ## The website
 
 `node site/build.mjs` builds it into `site/dist`.
-
-The shoes are made of code too. `site/voxels/models.py` says where every block goes, `render.py` makes the pictures in Blender, and `pack.py` gets them ready for the page. The blue room behind the first pair was made with Nano Banana.
 
 ## License
 
