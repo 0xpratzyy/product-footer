@@ -42,8 +42,8 @@ function play(stage) {
     from.style.visibility = 'hidden'
     to.word.setAttribute('data-fly', '')
     const go = el.animate({ transform: [at(f, f.width / t.width), at(t, 1)] }, { duration: 1150, delay: 60 * moves.length, easing: 'cubic-bezier(.6,0,.1,1)', fill: 'both' })
-    // blue on grey, then a colour that shows on the way, then its own
-    el.animate({ color: ['#0000ee', stage.dataset.mid, stage.dataset.mid, s.color], offset: [0, .35, .8, 1] }, { duration: 1150, delay: 60 * moves.length, fill: 'both' })
+    // the plain link's blue, then a colour that shows on the way, then its own
+    el.animate({ color: ['#8ab4f8', stage.dataset.mid, stage.dataset.mid, s.color], offset: [0, .35, .8, 1] }, { duration: 1150, delay: 60 * moves.length, fill: 'both' })
     moves.push(go.finished.then(() => { to.word.removeAttribute('data-fly'); el.remove() }))
   }
   stage.setAttribute('data-on', '')
