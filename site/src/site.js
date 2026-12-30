@@ -54,7 +54,6 @@ else document.fonts.ready.then(() => {
   const see = new IntersectionObserver((all) => {
     for (const { target, isIntersecting } of all) if (isIntersecting) { see.unobserve(target); setTimeout(play, 700, target) } // long enough to read it as a plain footer
   }, { rootMargin: '0px 0px -30% 0px' })
-  setTimeout(play, 1000, $('.stage')) // the first one never waits for a scroll
   for (const s of $$('.stage')) { see.observe(s); $('.live', s).addEventListener('focusin', () => play(s)) }
 })
 

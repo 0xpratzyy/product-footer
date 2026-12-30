@@ -7,7 +7,7 @@ export const examples = [
     plain: [['Web Player', 'Premium plans', 'Import your music'], ['For the Record', 'For Artists', 'Support'], ['Legal', 'Privacy Policy']],
   },
   {
-    key: 'refs', dir: 'refs-timeline', name: 'Refs', url: 'https://refs.video', bg: '#070707', mid: '#efefef',
+    key: 'refs', dir: 'refs-timeline', name: 'Refs', url: 'https://refs.video', bg: '#070707', mid: '#efefef', css: '.lf-in{border-top:0}',
     is: 'Refs is about video.', so: 'So the links are clips in a video.',
     plain: [['Archive', 'Channels', 'Add to Claude', 'Pricing'], ['About', 'Blog', 'Method'], ['Source policy', 'Terms', 'Privacy']],
   },

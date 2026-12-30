@@ -3,7 +3,7 @@
 @font-face{font-family:"DM Mono";src:url(fonts/dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"DM Mono";src:url(fonts/dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 
-:root{color-scheme:dark;--page:#171717;--ink:#f4f4f2;--soft:#9b9b98;--link:#8ab4f8;--plain:#262626;--line:#4a4a48;--gap:clamp(112px,13vw,208px);
+:root{color-scheme:dark;--page:#171717;--ink:#f4f4f2;--soft:#9b9b98;--link:#8ab4f8;--plain:#262626;--line:#4a4a48;--gap:clamp(120px,17vw,260px);
   font:18px/1.5 Familjen,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 *{box-sizing:border-box}
 body,h1,h2,p,ol{margin:0;padding:0}
@@ -12,24 +12,27 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--link);outline-offset:3px}
 .wrap{width:100%;max-width:1440px;margin-inline:auto;padding-inline:clamp(1.25rem,3.4vw,3rem)}
 h1,h2{font-weight:600;letter-spacing:-.045em;line-height:1;text-wrap:balance}
-h1{font-size:clamp(42px,6.3vw,96px);line-height:.96}
+h1{font-size:clamp(46px,8.2vw,128px);line-height:.94}
 h2{font-size:clamp(30px,3.7vw,54px);line-height:1.08;letter-spacing:-.035em}
 p{text-wrap:pretty}
-.link{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
 
 .top{display:flex;justify-content:space-between;align-items:center;min-height:76px}
 .top a{display:inline-flex;align-items:center;min-height:44px}
-.name{font-weight:600;letter-spacing:-.02em;text-decoration:none}
-.hero{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:28px clamp(32px,6vw,104px);align-items:end;padding-block:clamp(28px,3.4vw,56px) clamp(44px,4.6vw,76px)}
-.hero p{font-size:clamp(18px,1.45vw,21px);line-height:1.45;color:var(--soft)}
+.top a{font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.top a+a{font-weight:400;color:var(--soft)}
+.top a+a:hover{color:var(--ink)}
+/* the first screen says one thing */
+.hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:calc(100svh - 76px - clamp(72px,12svh,120px));padding-block:24px 76px}
+.hero p{margin-top:clamp(24px,2.4vw,36px);font-size:clamp(18px,1.6vw,23px);line-height:1.45;color:var(--soft)}
 .go,.cmd button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:0;background:var(--ink);color:var(--page);font:600 18px Familjen,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
-.go{margin-top:22px}
+.go{margin-top:clamp(28px,2.6vw,40px)}
 .go:active,.cmd button:active{transform:translateY(1px)}
 
-/* one example: what it is, then the footer itself, edge to edge */
+/* one example: a quiet line, then the footer. The footer does the talking. */
 .ex{padding-bottom:var(--gap)}
-.ex h2{padding-bottom:clamp(24px,2.6vw,40px)}
-.ex h2 span{display:block;color:var(--soft)}
+.ex h2{padding-bottom:20px;font-size:clamp(18px,1.6vw,23px);line-height:1.35;font-weight:500;letter-spacing:-.015em}
+.ex h2 span{color:var(--soft)}
+@media (min-width:901px){.stage{width:min(100% - 2*clamp(1.25rem,3.4vw,3rem),1440px - 6rem);margin-inline:auto}}
 .stage{position:relative;background:var(--bg)}
 .motion .stage{overflow:clip}
 /* before it plays: the plain footer everyone has */
@@ -54,45 +57,54 @@ p{text-wrap:pretty}
 .cmd button{flex:none;min-width:104px}
 .say{margin-top:8px;font-size:clamp(26px,2.7vw,40px);line-height:1.2;letter-spacing:-.03em;font-weight:500}
 
-/* our own footer: the page stands on its links. Blue is the gap between the page and the floor. */
-.about{padding-bottom:clamp(24px,2.6vw,40px);font-size:clamp(30px,3.7vw,54px);font-weight:600;line-height:1.08;letter-spacing:-.035em}
+/* our own footer: every link is a pair of feet, and the page above cuts them off at the knee */
+.foot{--floor:#729fe8;color:var(--page)}
+.about{padding-bottom:clamp(24px,2.6vw,40px);color:var(--ink);font-size:clamp(30px,3.7vw,54px);font-weight:600;line-height:1.08;letter-spacing:-.035em}
 .about span{display:block;color:var(--soft)}
-.feet{--label:76px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0 max(clamp(4px,1.2vw,18px),(100vw - 1440px)/2);list-style:none;background:linear-gradient(var(--link),var(--link)) 0 0/100% calc(100% - var(--label)) no-repeat;overflow:clip}
-.feet a{display:block;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.feet svg{display:block;width:min(94%,220px);height:auto;margin-inline:auto;overflow:visible}
-.feet a span{position:relative;display:flex;align-items:center;justify-content:center;height:var(--label);background:var(--page);font-size:clamp(14.5px,1.8vw,26px);font-weight:600;letter-spacing:-.02em;text-decoration:underline transparent;text-decoration-thickness:2px;text-underline-offset:.2em}
+.defs{position:absolute;width:0;height:0}
+.feet{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;padding:0 max(clamp(0px,1.2vw,18px),(100vw - 1500px)/2);list-style:none;background:var(--link);overflow:clip;isolation:isolate}
+.feet a{position:relative;display:block;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.feet svg{display:block;position:relative;width:min(100%,232px);height:auto;margin-inline:auto;overflow:visible}
+.feet li{position:relative}
+/* the floor, wall to wall behind every pair */
+.feet li::before{content:"";position:absolute;z-index:-1;left:-50vw;right:-50vw;bottom:0;height:var(--ground);background:var(--floor)}
+.feet{--ground:104px}
+.feet a span{position:relative;display:flex;align-items:center;justify-content:center;height:72px;font-size:clamp(17px,1.75vw,25px);font-weight:600;letter-spacing:-.02em;text-decoration:underline transparent;text-decoration-thickness:2px;text-underline-offset:.2em}
 .feet a:hover span,.feet a:focus-visible span{text-decoration-color:currentColor}
-.feet a:focus-visible{outline-color:var(--ink);outline-offset:-6px}
-.fine{padding-block:clamp(28px,3vw,44px) 40px;font-size:16px;line-height:1.5;color:var(--soft)}
-.fine a{display:inline-block;margin-block:-10px;padding-block:10px;white-space:nowrap;text-underline-offset:3px}
-.fine a:hover{color:var(--ink)}
+.feet a:focus-visible{outline:3px solid var(--page);outline-offset:-10px}
+.end{background:var(--floor)}
+.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 40px;padding-block:20px 28px;font-size:16px;line-height:1.45}
 @media (prefers-reduced-motion:no-preference){
-  .motion .pair{transition:transform .55s cubic-bezier(.3,0,.2,1) calc(var(--i)*130ms)}
+  .motion .pair{transition:transform .55s cubic-bezier(.3,0,.2,1) calc(var(--i)*110ms)}
   .motion .feet:not([data-in]) .pair{transform:translateY(-125%)}
   /* touch a pair and it taps. The leg moves with the shoe, so nothing comes apart. */
   .feet a:not(.bare):is(:hover,:focus-visible) .front{animation:tap .32s ease-in-out 3}
   .feet a:is(:hover,:focus-visible) .toe{animation:wiggle .32s ease-in-out 3}
   .feet a:is(:hover,:focus-visible) .tail{animation:swish .7s ease-in-out 2}
   .toe{transform-origin:58px -8px}
-  .tail{transform-origin:152px 0}
+  .tail{transform-origin:150px 0}
 }
 @keyframes tap{50%{transform:translateY(-16px)}}
-@keyframes wiggle{50%{transform:rotate(-18deg)}}
+@keyframes wiggle{50%{transform:rotate(-16deg)}}
 @keyframes swish{25%{transform:rotate(-5deg)}75%{transform:rotate(4deg)}}
 
 @media (max-height:760px) and (min-width:901px){
-  h1{font-size:min(6.3vw,66px)}
-  .hero{padding-block:8px 32px}
-  .ex h2{font-size:32px;padding-bottom:20px}
+  h1{font-size:min(8.2vw,96px)}
 }
 @media (max-width:900px){
-  .hero,.get{grid-template-columns:minmax(0,1fr)}
+  .get{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
   .plain-in{grid-template-columns:1fr 1fr;gap:20px 16px}
   .plain-name{grid-column:1/-1}
+  .ex h2 span{display:block}
   .cmd{flex-direction:column;align-items:stretch}
   .cmd code{font-size:min(3.75vw,16px)}
-  .feet{--label:56px}
+  /* two floors of three */
+  .feet{grid-template-columns:repeat(3,minmax(0,1fr));--ground:66px;padding-inline:0}
+  .feet li{overflow:clip}
+  .feet li:nth-child(n+4){border-top:14px solid var(--page)}
+  .feet a span{height:52px}
+  .fine{padding-block:14px 26px}
 }
 @media (prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
