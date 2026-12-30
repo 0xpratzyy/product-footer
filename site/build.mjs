@@ -5,6 +5,7 @@ import { dirname, join, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { examples } from './src/examples.mjs'
+import { feet } from './src/feet.mjs'
 
 const HOME = 'https://onlyfooters.vercel.app/' // link previews need the whole address
 const site = dirname(fileURLToPath(import.meta.url)), src = join(site, 'src'), dist = join(site, 'dist')
@@ -54,7 +55,7 @@ const example = (x) => `
 const found = examples.filter((x) => existsSync(join(shipped, x.dir, 'index.html')))
 for (const x of examples) if (!found.includes(x)) console.warn('left out, no such example:', x.dir)
 let page = readFileSync(join(src, 'index.html'), 'utf8')
-const parts = { examples: found.map(example).join('') }
+const parts = { examples: found.map(example).join(''), feet }
 page = page.replaceAll('{home}', HOME).replace(/<!--\s*build:(\w+)\s*-->/g, (_, k) => parts[k])
 writeFileSync(join(dist, 'site.css'), faces.join('\n') + '\n' + readFileSync(join(src, 'site.css'), 'utf8'))
 writeFileSync(join(dist, 'site.js'), `const footers = {\n${scripts.join('\n')}\n}\n` + readFileSync(join(src, 'site.js'), 'utf8'))

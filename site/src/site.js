@@ -58,6 +58,10 @@ else document.fonts.ready.then(() => {
   for (const s of $$('.stage')) { see.observe(s); $('.live', s).addEventListener('focusin', () => play(s)) }
 })
 
+// The feet step down when the footer comes into view.
+const feet = $('.feet')
+new IntersectionObserver(([e], see) => { if (e.isIntersecting) { see.disconnect(); feet.setAttribute('data-in', '') } }, { threshold: .35 }).observe(feet)
+
 const copy = $('#copy')
 copy.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('#cmd').textContent); copy.textContent = 'Copied' }
