@@ -6,7 +6,7 @@ A free skill for Claude Code, Cursor and Codex. It looks at what you make and bu
 
 **[See the examples on OnlyFooters](https://onlyfooters.vercel.app)**
 
-![Plain footer links move into place and become a video timeline, a game, a song and more](docs/demo.gif)
+![Plain footer links move into place and become spoken words, a video timeline, a receipt, a game and more](docs/demo.gif)
 
 ## Get it
 
@@ -30,14 +30,14 @@ I like this footer [screenshot]. Do the same kind of thing for us.
 
 | Product | It's about | So the links are |
 |---|---|---|
-| [Spotify](skills/product-footer/examples/spotify-lyrics/index.html) | music | song lyrics |
+| [ElevenLabs](skills/product-footer/examples/elevenlabs-voices/index.html) | voices | words being said |
 | [Refs](skills/product-footer/examples/refs-timeline/index.html) | video | clips in a video |
-| [Duolingo](skills/product-footer/examples/duolingo-path/index.html) | lessons | lessons |
+| [Stripe](skills/product-footer/examples/stripe-receipt/index.html) | payments | lines on a receipt |
 | [GameLooks](skills/product-footer/examples/gamelooks-frame/index.html) | games | things in a game |
 | [Claude](skills/product-footer/examples/claude-reply/index.html) | answers | words in the answer |
 | [T3 Code](skills/product-footer/examples/t3code-threads/index.html) | giving jobs to AI | jobs |
 
-Refs and GameLooks are ours. The Refs one is live on [refs.video](https://refs.video). We made the Spotify, Duolingo, Claude and T3 Code ones to show the idea. Those companies didn't make them or ask for them.
+Refs and GameLooks are ours. The Refs one is live on [refs.video](https://refs.video). We made the ElevenLabs, Stripe, Claude and T3 Code ones to show the idea. Those companies didn't make them or ask for them.
 
 The files are in [skills/product-footer/examples](skills/product-footer/examples). There are a few more in there too. Open any `index.html` in your browser.
 

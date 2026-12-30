@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stripe receipt footer (concept)</title>
+<!-- Concept. Not made by Stripe. The links are the lines of one long receipt. Font: DM Mono, SIL Open Font License 1.1. -->
+<style>
+@font-face{font-family:"Str Mono";src:url(fonts/dm-mono-500-latin.woff2) format("woff2");font-weight:500;font-display:swap}
+/* a stand-in for the end of the page above */
+body{margin:0;background:#fff}
+.str-page{box-sizing:border-box;min-height:105vh;padding:64px 24px;display:flex;align-items:flex-end;justify-content:center;color:#5d5a70;font:500 17px/1.5 "Str Mono",ui-monospace,Menlo,monospace}
+
+.str{--desk:#22297c;--paper:#fffdf7;--ink:#25273c;--pen:#d8361f;
+  container-type:inline-size;display:block;box-sizing:border-box;width:100%;overflow-x:clip;background:var(--desk);color:var(--ink);
+  font:500 16px/1.4 "Str Mono",ui-monospace,Menlo,monospace;letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.str *{box-sizing:border-box;margin:0;padding:0}
+/* --u is one unit of the drawing. The three sheets are 1255 wide and sit in the middle; the lines are 56 apart on all of them */
+.str-in{--u:max(min(100cqi/1290,1px),min(100cqi,1560px)/1440);position:relative;left:50%;width:calc(1420*var(--u));height:calc(584*var(--u));margin-left:calc(-710*var(--u))}
+.str-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.str-two{display:none}
+.str-slit{fill:#0e1240}
+.str-shade{fill:#0a0e3a;fill-opacity:.62}
+.str-soft{fill:#2b2a3c;fill-opacity:.5}
+
+/* the printing. Each part lies on the flat of the paper */
+.str-part{position:absolute;width:calc(316*var(--u));padding:0 calc(16*var(--u));background:var(--paper)}
+.str-a{left:calc(122*var(--u));top:calc(76*var(--u))}
+.str-b1{left:calc(562*var(--u));top:calc(150.5*var(--u))}
+.str-b2{left:calc(562*var(--u));top:calc(262.5*var(--u))}
+.str-c{left:calc(1002*var(--u));top:calc(150.5*var(--u))}
+.str-list{list-style:none}
+.str-link{position:relative;display:flex;align-items:center;height:calc(56*var(--u));margin:0 calc(-22*var(--u));padding:0 calc(22*var(--u));font-size:calc(26*var(--u));line-height:1.2;white-space:nowrap;color:inherit;text-decoration:none}
+.str-link span{position:relative}
+.str-tall{display:block;transform:scaleY(1.5);line-height:1}
+.str-name{font-size:calc(66*var(--u));letter-spacing:-.02em;text-align:center;padding:calc(10*var(--u)) 0 calc(28*var(--u))}
+.str-cut{height:calc(2.5*var(--u));border-top:calc(2.5*var(--u)) dashed var(--ink);margin:calc(12*var(--u)) 0}
+.str-total{display:flex;justify-content:space-between;font-size:calc(30*var(--u));padding:calc(15*var(--u)) 0}
+.str-note{margin-top:calc(29*var(--u));font-size:max(12px,calc(15.5*var(--u)));line-height:calc(22*var(--u));text-align:center}
+.str-keep{white-space:nowrap}
+
+/* the pen: touch a line and it gets circled */
+.str-pen{position:absolute;left:-.62em;top:50%;height:2.1em;margin-top:-1.05em;overflow:visible;pointer-events:none;fill:none;stroke:var(--pen);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.str-pen path{stroke-dasharray:1 1.2;stroke-dashoffset:1.1;opacity:0;transition:opacity .2s,stroke-dashoffset 0s .2s}
+.str-link:hover path,.str-link:focus-visible path,.str-link:active path{stroke-dashoffset:0;opacity:1;transition:opacity 0s,stroke-dashoffset .42s cubic-bezier(.45,.1,.3,1)}
+.str:not([data-pen]) .str-link:hover span{text-decoration:underline;text-decoration-color:var(--pen);text-decoration-thickness:.1em;text-underline-offset:.2em}
+.str-link:focus-visible{outline:2px solid var(--ink);outline-offset:-1px;border-radius:4px}
+/* with the pen there, the circle is the focus mark. The clear outline still shows in high contrast mode */
+.str[data-pen] .str-link:focus-visible{outline-color:transparent}
+.str-link:focus-visible .str-pen{stroke-width:15}
+
+/* tablets: one fold instead of two */
+@container (max-width:1013px){
+  .str-in{--u:min(100cqi/850,1px);width:calc(980*var(--u));height:calc(728*var(--u));margin-left:calc(-490*var(--u))}
+  .str-three{display:none}
+  .str-two{display:block}
+  .str-b1{left:calc(122*var(--u));top:calc(374.5*var(--u))}
+  .str-b2{top:calc(150.5*var(--u))}
+  .str-c{left:calc(562*var(--u));top:calc(318.5*var(--u))}
+}
+/* phones: the receipt hangs straight down */
+@container (max-width:679px){
+  .str-in{--u:1px;left:auto;width:auto;height:auto;margin:0;padding:18px 0 32px}
+  .str-two{display:none}
+  .str-in::before{content:"";position:absolute;top:14px;left:50%;width:min(100cqi - 20px,440px);height:14px;margin-left:calc(min(100cqi - 20px,440px)/-2);border-radius:7px;background:#0e1240}
+  .str-roll{position:relative;width:min(100cqi - 44px,412px);margin:3px auto 0;padding:22px 28px 34px;background:linear-gradient(#a9a8b0,#dddce0 8px,var(--paper) 22px,var(--paper) calc(100% - 34px),#f0efef calc(100% - 14px),var(--paper));filter:drop-shadow(6px 14px 14px #0a0e3a99)}
+  .str-roll::after{content:"";position:absolute;left:0;right:0;top:calc(100% - .5px);height:9px;background:var(--paper);clip-path:polygon(0 0,100% 0,97.9% 100%,95.8% 0,93.8% 100%,91.7% 0,89.6% 100%,87.5% 0,85.4% 100%,83.3% 0,81.3% 100%,79.2% 0,77.1% 100%,75% 0,72.9% 100%,70.8% 0,68.8% 100%,66.7% 0,64.6% 100%,62.5% 0,60.4% 100%,58.3% 0,56.3% 100%,54.2% 0,52.1% 100%,50% 0,47.9% 100%,45.8% 0,43.8% 100%,41.7% 0,39.6% 100%,37.5% 0,35.4% 100%,33.3% 0,31.3% 100%,29.2% 0,27.1% 100%,25% 0,22.9% 100%,20.8% 0,18.8% 100%,16.7% 0,14.6% 100%,12.5% 0,10.4% 100%,8.3% 0,6.3% 100%,4.2% 0,2.1% 100%)}
+  .str-part{position:static;width:auto;padding:0}
+  .str-link{height:44px;font-size:min(22px,6.4cqi)}
+  .str-name{font-size:58px;padding:6px 0 24px}
+  .str-cut{margin:8px 0}
+  .str-total{font-size:26px;padding:11px 0}
+  .str-note{margin-top:14px;font-size:min(14px,4cqi);line-height:20px}
+}
+@media (prefers-reduced-motion:reduce){.str-pen path,.str-link:hover path,.str-link:focus-visible path,.str-link:active path{transition:none}}
+</style>
+</head>
+<body>
+<main class="str-page"><p>The end of the page.</p></main>
+
+<footer class="str">
+  <div class="str-in">
+    <svg class="str-art str-three" viewBox="0 0 1420 584" aria-hidden="true">
+      <defs>
+        <path id="str-p0" d="M110 42L110 396C110 460 124 492 156 492L496 492C464 492 450 460 450 396L450 42Z"/><linearGradient id="str-f0" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="42" y2="492"><stop offset="0" stop-color="#a9a8b0"/><stop offset="0.022" stop-color="#dddce0"/><stop offset="0.071" stop-color="#fffdf7"/><stop offset="0.769" stop-color="#fffdf7"/><stop offset="0.853" stop-color="#f3f1ee"/><stop offset="0.924" stop-color="#dcdadc"/><stop offset="0.973" stop-color="#c2c1c7"/><stop offset="1" stop-color="#aaa9b2"/></linearGradient>
+        <path id="str-p1" d="M504 64C536 64 550 98 550 164L550 442C550 506 564 538 596 538L936 538C904 538 890 506 890 442L890 164C890 98 876 64 844 64Z"/><linearGradient id="str-f1" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="64" y2="538"><stop offset="0" stop-color="#d6d5da"/><stop offset="0.03" stop-color="#f1f0f0"/><stop offset="0.084" stop-color="#ffffff"/><stop offset="0.156" stop-color="#fffdf7"/><stop offset="0.781" stop-color="#fffdf7"/><stop offset="0.861" stop-color="#f3f1ee"/><stop offset="0.928" stop-color="#dcdadc"/><stop offset="0.975" stop-color="#c2c1c7"/><stop offset="1" stop-color="#aaa9b2"/></linearGradient>
+        <path id="str-p2" d="M944 90C976 90 990 124 990 190L990 440Q990 490 997 510l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9Q1330 490 1330 440L1330 190C1330 124 1316 90 1284 90Z"/><linearGradient id="str-f2" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="90" y2="519"><stop offset="0" stop-color="#d6d5da"/><stop offset="0.033" stop-color="#f1f0f0"/><stop offset="0.093" stop-color="#ffffff"/><stop offset="0.172" stop-color="#fffdf7"/><stop offset="0.786" stop-color="#fffdf7"/><stop offset="0.897" stop-color="#f0efef"/><stop offset="1" stop-color="#fffefb"/></linearGradient>
+        <path id="str-r0" d="M156 492C332 492 328 64 504 64L844 64C668 64 672 492 496 492Z"/><clipPath id="str-c0"><use href="#str-r0"/></clipPath><linearGradient id="str-b0" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="64" y2="492"><stop offset="0" stop-color="#8b8a94"/><stop offset="0.14" stop-color="#a4a3ac"/><stop offset="0.5" stop-color="#c4c3c9"/><stop offset="0.836" stop-color="#dddce0"/><stop offset="0.949" stop-color="#e6e5e7"/><stop offset="1" stop-color="#b9b8c0"/></linearGradient>
+        <path id="str-r1" d="M596 538C772 538 768 90 944 90L1284 90C1108 90 1112 538 936 538Z"/><clipPath id="str-c1"><use href="#str-r1"/></clipPath><linearGradient id="str-b1" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="90" y2="538"><stop offset="0" stop-color="#8b8a94"/><stop offset="0.134" stop-color="#a4a3ac"/><stop offset="0.5" stop-color="#c4c3c9"/><stop offset="0.844" stop-color="#dddce0"/><stop offset="0.951" stop-color="#e6e5e7"/><stop offset="1" stop-color="#b9b8c0"/></linearGradient>
+        <filter color-interpolation-filters="sRGB" id="str-far" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="20"/></filter><filter color-interpolation-filters="sRGB" id="str-near" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="13"/></filter>
+        <clipPath id="str-out"><path d="M0 42H1420V584H0Z"/></clipPath>
+      </defs>
+      <rect class="str-slit" x="82" y="34" width="396" height="15" rx="7.5"/>
+      <g clip-path="url(#str-out)"><g class="str-shade" filter="url(#str-far)" transform="translate(12 26)"><use href="#str-r0"/><use href="#str-r1"/><use href="#str-p0"/><use href="#str-p1"/><use href="#str-p2"/></g></g>
+      <use href="#str-r0" fill="url(#str-b0)"/><g clip-path="url(#str-c0)"><g class="str-shade str-soft" filter="url(#str-near)" transform="translate(8 8)"><use href="#str-p0"/><use href="#str-p1"/></g></g>
+      <use href="#str-r1" fill="url(#str-b1)"/><g clip-path="url(#str-c1)"><g class="str-shade str-soft" filter="url(#str-near)" transform="translate(8 8)"><use href="#str-p1"/><use href="#str-p2"/></g></g>
+      <use href="#str-p0" fill="url(#str-f0)"/><use href="#str-p1" fill="url(#str-f1)"/><use href="#str-p2" fill="url(#str-f2)"/>
+    </svg>
+    <svg class="str-art str-two" viewBox="0 0 980 728" aria-hidden="true">
+      <defs>
+        <path id="stm-p0" d="M110 42L110 516C110 580 124 612 156 612L496 612C464 612 450 580 450 516L450 42Z"/><linearGradient id="stm-f0" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="42" y2="612"><stop offset="0" stop-color="#a9a8b0"/><stop offset="0.018" stop-color="#dddce0"/><stop offset="0.056" stop-color="#fffdf7"/><stop offset="0.818" stop-color="#fffdf7"/><stop offset="0.884" stop-color="#f3f1ee"/><stop offset="0.94" stop-color="#dcdadc"/><stop offset="0.979" stop-color="#c2c1c7"/><stop offset="1" stop-color="#aaa9b2"/></linearGradient>
+        <path id="stm-p1" d="M504 64C536 64 550 98 550 164L550 593Q550 643 557 663l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9l8.5 9l8.5-9Q890 643 890 593L890 164C890 98 876 64 844 64Z"/><linearGradient id="stm-f1" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="64" y2="672"><stop offset="0" stop-color="#d6d5da"/><stop offset="0.023" stop-color="#f1f0f0"/><stop offset="0.066" stop-color="#ffffff"/><stop offset="0.122" stop-color="#fffdf7"/><stop offset="0.849" stop-color="#fffdf7"/><stop offset="0.928" stop-color="#f0efef"/><stop offset="1" stop-color="#fffefb"/></linearGradient>
+        <path id="stm-r0" d="M156 612C332 612 328 64 504 64L844 64C668 64 672 612 496 612Z"/><clipPath id="stm-c0"><use href="#stm-r0"/></clipPath><linearGradient id="stm-b0" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="64" y2="612"><stop offset="0" stop-color="#8b8a94"/><stop offset="0.109" stop-color="#a4a3ac"/><stop offset="0.5" stop-color="#c4c3c9"/><stop offset="0.872" stop-color="#dddce0"/><stop offset="0.96" stop-color="#e6e5e7"/><stop offset="1" stop-color="#b9b8c0"/></linearGradient>
+        <filter color-interpolation-filters="sRGB" id="stm-far" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="20"/></filter><filter color-interpolation-filters="sRGB" id="stm-near" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="13"/></filter>
+        <clipPath id="stm-out"><path d="M0 42H980V728H0Z"/></clipPath>
+      </defs>
+      <rect class="str-slit" x="82" y="34" width="396" height="15" rx="7.5"/>
+      <g clip-path="url(#stm-out)"><g class="str-shade" filter="url(#stm-far)" transform="translate(12 26)"><use href="#stm-r0"/><use href="#stm-p0"/><use href="#stm-p1"/></g></g>
+      <use href="#stm-r0" fill="url(#stm-b0)"/><g clip-path="url(#stm-c0)"><g class="str-shade str-soft" filter="url(#stm-near)" transform="translate(8 8)"><use href="#stm-p0"/><use href="#stm-p1"/></g></g>
+      <use href="#stm-p0" fill="url(#stm-f0)"/><use href="#stm-p1" fill="url(#stm-f1)"/>
+    </svg>
+    <nav class="str-roll" aria-label="Footer">
+      <div class="str-part str-a">
+        <p class="str-name"><span class="str-tall">Stripe</span></p>
+        <div class="str-cut" aria-hidden="true"></div>
+        <ul class="str-list" role="list">
+          <li><a class="str-link" href="https://stripe.com/payments"><span>Payments</span></a></li>
+          <li><a class="str-link" href="https://stripe.com/billing"><span>Billing</span></a></li>
+          <li><a class="str-link" href="https://stripe.com/connect"><span>Connect</span></a></li>
+        </ul>
+      </div>
+      <div class="str-part str-b1">
+        <ul class="str-list" role="list">
+          <li><a class="str-link" href="https://stripe.com/pricing"><span>Pricing</span></a></li>
+          <li><a class="str-link" href="https://docs.stripe.com/"><span>Documentation</span></a></li>
+        </ul>
+      </div>
+      <div class="str-part str-b2">
+        <ul class="str-list" role="list">
+          <li><a class="str-link" href="https://stripe.com/customers"><span>Customer stories</span></a></li>
+          <li><a class="str-link" href="https://support.stripe.com/"><span>Get support</span></a></li>
+          <li><a class="str-link" href="https://stripe.com/newsroom"><span>Newsroom</span></a></li>
+        </ul>
+      </div>
+      <div class="str-part str-c">
+        <ul class="str-list" role="list">
+          <li><a class="str-link" href="https://stripe.com/careers"><span>Careers</span></a></li>
+          <li><a class="str-link" href="https://stripe.com/privacy"><span>Privacy and terms</span></a></li>
+        </ul>
+        <div class="str-cut" aria-hidden="true"></div>
+        <p class="str-total"><span class="str-tall">Total</span> <span class="str-tall">$0.00</span></p>
+        <div class="str-cut" aria-hidden="true"></div>
+        <p class="str-note">Concept. <span class="str-keep">Not made by Stripe.</span></p>
+      </div>
+    </nav>
+  </div>
+</footer>
+
+<script type="module">
+// One rule: touch a line and a pen circles it. Each circle is drawn to the length of its word, and none are the same.
+const foot = document.querySelector('.str'), SVG = 'http://www.w3.org/2000/svg'
+foot.querySelectorAll('.str-link span').forEach((word, n) => {
+  const w = word.textContent.length * 60 + 124, h = 210          // hundredths of an em: the font is 60 wide a letter
+  const j = (k) => (Math.sin((n + 1) * 12.9 + k * 78.2) * 9)      // a steady hand, not a perfect one
+  const svg = foot.ownerDocument.createElementNS(SVG, 'svg'), pen = foot.ownerDocument.createElementNS(SVG, 'path')
+  svg.setAttribute('class', 'str-pen')
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
+  svg.setAttribute('aria-hidden', 'true')
+  svg.style.width = `${w / 100}em`
+  pen.setAttribute('pathLength', '1')
+  pen.setAttribute('d', `M${w * .62 + j(1)} ${22 + j(2)}C${w * .3} ${8 + j(3)} ${6 + j(4)} ${20} ${10} ${104 + j(5)}C${14} ${188 + j(6)} ${w * .3} ${h - 14 + j(7)} ${w * .56} ${h - 18}C${w * .86} ${h - 22 + j(8)} ${w - 4} ${166} ${w - 8} ${100 + j(9)}C${w - 12} ${30 + j(1)} ${w * .7} ${20 + j(2)} ${w * .4 + j(3)} ${34 + j(4)}`)
+  svg.append(pen)
+  word.append(svg)
+})
+foot.dataset.pen = ''
+</script>
+</body>
+</html>

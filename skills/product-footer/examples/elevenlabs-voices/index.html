@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ElevenLabs footer, a concept</title>
+<!-- A concept. Not made by ElevenLabs. Font: Geist, under the SIL Open Font License 1.1. -->
+<style>
+@font-face { font-family: "Elv Sans"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* a stand-in for the end of the page above */
+body { margin: 0; background: #fff; }
+.elv-page { box-sizing: border-box; min-height: 105vh; padding: 96px 24px; display: flex; align-items: flex-end; justify-content: center; font: 400 17px/1.6 "Elv Sans", Arial, sans-serif; color: #6b6b6b; }
+.elv-page p { margin: 0; }
+
+/* ---------------------------------------------------------------- footer */
+.elv {
+  --elv-ink: #131313; --elv-soft: #6b6b6b; --elv-hush: #b9b9b9; --elv-voice: #d43a10;
+  container-type: inline-size; display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 0;
+  background: #fff; color: var(--elv-ink);
+  font-family: "Elv Sans", Arial, sans-serif; font-size: 16px; font-weight: 400; font-style: normal; line-height: 1.5; letter-spacing: 0; text-align: left;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
+}
+.elv * { box-sizing: border-box; }
+:where(.elv p, .elv ul) { margin: 0; padding: 0; list-style: none; }
+
+/* --bar is the step from one bar to the next. Everything is sized from it, so the voice always fills the width. */
+.elv-in { --bar: calc(100cqi / 273); --edge: 5; --stage: clamp(220px, 21cqi, 370px); --side: calc(var(--bar) * (var(--edge) + 3)); padding: 48px 0 28px; overflow-x: clip; }
+.elv-name { padding-left: var(--side); font-size: clamp(30px, var(--bar) * 7, 50px); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
+.elv-line { display: flex; margin-top: 28px; padding-left: calc(var(--bar) * var(--edge)); }
+.elv-part { position: relative; flex: none; }
+.elv-link { display: block; width: calc(var(--n) * var(--bar)); color: inherit; text-decoration: none; }
+.elv-wide { display: block; width: 100%; height: var(--stage); }
+.elv-tall { display: none; }
+.elv svg { overflow: visible; }
+.elv path { fill: none; stroke: currentColor; stroke-width: calc(var(--bar) * .58); stroke-linecap: round; vector-effect: non-scaling-stroke; transition: stroke .3s; }
+.elv-word { display: block; width: fit-content; margin: 0 auto; padding: 0 .04em; font-size: calc(var(--bar) * 5); font-weight: 500; line-height: calc(1em + 18px); letter-spacing: -.025em; white-space: nowrap; border-radius: 6px; transition: color .4s; }
+
+/* silence before the first word and after the last, out to the edge of the page */
+.elv-dots { position: absolute; top: 0; width: calc(var(--m) * var(--bar)); height: var(--stage); pointer-events: none; }
+.elv-lead { right: 100%; }
+.elv-tail { left: 100%; }
+.elv-part:nth-child(4) .elv-dots, .elv-part:nth-child(5) .elv-dots { display: none; }
+
+/* the word being said turns red letter by letter, under the bars that say it */
+.elv .elv-red { stroke: var(--elv-voice); opacity: 0; transition: opacity .4s; }
+[data-live] .elv-red { opacity: 1; transition: none; }
+[data-held] path { stroke: var(--elv-hush); }
+[data-held] .elv-word { color: var(--elv-soft); }
+.elv [data-live=say] .elv-word { background-image: linear-gradient(90deg, var(--elv-voice) var(--said, 0%), currentColor 0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.elv [data-live=said] .elv-word { color: var(--elv-voice); transition: none; }
+.elv [data-live=pass] .elv-word { color: var(--elv-voice); transition-duration: .12s; }
+
+/* without the script, the word under the pointer still turns red */
+.elv:not([data-on]) .elv-link:is(:hover, :focus-visible) :is(path, .elv-word) { stroke: var(--elv-voice); color: var(--elv-voice); }
+
+.elv-link:focus-visible { outline: none; }
+.elv-link:focus-visible .elv-word { outline: 2px solid var(--elv-ink); outline-offset: 2px; }
+
+.elv-note { margin-top: 28px; padding-left: var(--side); font-size: 14px; line-height: 20px; color: var(--elv-soft); }
+
+/* tablets: the same voice on two lines */
+@container (max-width: 959px) {
+  .elv-in { --bar: calc(100cqi / 143); --edge: 4; --stage: clamp(120px, 20.5cqi, 170px); padding-top: 36px; }
+  .elv-line { flex-wrap: wrap; row-gap: 32px; margin-top: 24px; }
+  .elv-part:nth-child(4) .elv-dots, .elv-part:nth-child(5) .elv-dots { display: block; }
+  .elv-note { margin-top: 20px; }
+}
+
+/* phones: the voice runs down the page, one word after another */
+@container (max-width: 519px) {
+  .elv-in { --bar: 3.6px; --side: 0px; padding: 32px 20px 24px; }
+  .elv-line { display: block; margin-top: 18px; padding: 0; }
+  .elv-link { position: relative; width: auto; height: 54px; }
+  .elv-wide, .elv-line .elv-part .elv-dots { display: none; }
+  .elv-tall { display: block; position: absolute; top: 0; right: 0; width: calc(100% - 164px); height: 100%; }
+  .elv-word { margin: 0 0 0 -.04em; font-size: 22px; line-height: 54px; }
+  .elv-link:focus-visible .elv-word { outline-offset: -5px; }
+  .elv-note { margin-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .elv path, .elv .elv-red, .elv .elv-word { transition: none; } }
+</style>
+</head>
+<body>
+<div class="elv-page"><p>The end of the page.</p></div>
+
+<footer class="elv">
+  <div class="elv-in">
+    <p class="elv-name">ElevenLabs</p>
+    <nav aria-label="Footer">
+      <!-- Each bar stands over a letter and is as tall as that letter is loud when you say the word:
+           open vowels are tall, "s" and "f" are low, "t" and "p" nearly shut your mouth, and a space is silence.
+           The fine print is said more softly. -->
+      <ul class="elv-line" role="list">
+        <li class="elv-part" style="--n:40"><svg class="elv-dots elv-lead" style="--m:5" viewBox="0 0 5 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 50V50.1M4.5 50V50.1"/></svg><a class="elv-link" href="https://elevenlabs.io/text-to-speech"><svg class="elv-wide" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 45.7V54.3M4.5 32.2V67.8M5.5 35.7V64.3M6.5 17.9V82.1M7.5 10.8V89.2M8.5 29V71M9.5 43.7V56.3M10.5 40.9V59.1M11.5 43.7V56.3M12.5 45.1V54.9M13.5 50V50.1M14.5 38.2V61.8M15.5 39.9V60.1M16.5 36.2V63.8M17.5 33.7V66.3M18.5 48V52M19.5 50V50.1M20.5 44.9V55.1M21.5 40.6V59.4M22.5 44.7V55.3M23.5 45.6V54.4M24.5 43.6V56.4M25.5 38.1V61.9M26.5 27.5V72.5M27.5 13.7V86.3M28.5 19.7V80.3M29.5 6V94M30.5 21.4V78.6M31.5 33.5V66.5M32.5 42.9V57.1M33.5 41.6V58.4M34.5 43.8V56.2M35.5 46.6V53.4M36.5 48.7V51.3M37.5 50V50.1M38.5 50V50.1M39.5 50V50.1"/></svg><svg class="elv-tall" viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0.5H50.1M50 1.5H50.1M32.2 2.5H67.8M10.8 3.5H89.2M40.9 4.5H59.1M38.2 5.5H61.8M33.7 6.5H66.3M40.6 7.5H59.4M43 8.5H57M13.7 9.5H86.3M6 10.5H94M21.4 11.5H78.6M41.6 12.5H58.4M50 13.5H50.1M50 14.5H50.1"/></svg><span class="elv-word">Text to Speech</span></a></li>
+        <li class="elv-part" style="--n:37"><a class="elv-link" href="https://elevenlabs.io/voice-cloning"><svg class="elv-wide" viewBox="0 0 37 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 45.8V54.2M4.5 33.2V66.8M5.5 36.2V63.8M6.5 31.1V68.9M7.5 15.9V84.1M8.5 21.7V78.3M9.5 7.8V92.2M10.5 28.7V71.3M11.5 40.9V59.1M12.5 44.7V55.3M13.5 43.9V56.1M14.5 46.6V53.4M15.5 49V51M16.5 50V50.1M17.5 42.3V57.7M18.5 41.3V58.7M19.5 31.8V68.2M20.5 24V76M21.5 17.8V82.2M22.5 21.8V78.2M23.5 12.9V87.1M24.5 24.1V75.9M25.5 33.8V66.2M26.5 25.3V74.7M27.5 22.9V77.1M28.5 28.5V71.5M29.5 38.6V61.4M30.5 37.1V62.9M31.5 42.2V57.8M32.5 45.7V54.3M33.5 48V52M34.5 50V50.1M35.5 50V50.1M36.5 50V50.1"/></svg><svg class="elv-tall" viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0.5H50.1M50 1.5H50.1M33.2 2.5H66.8M15.9 3.5H84.1M7.8 4.5H92.2M40.9 5.5H59.1M46.6 6.5H53.4M31.8 7.5H68.2M17.8 8.5H82.2M12.9 9.5H87.1M22.9 10.5H77.1M28.5 11.5H71.5M42.2 12.5H57.8M50 13.5H50.1M50 14.5H50.1"/></svg><span class="elv-word">Voice Cloning</span></a></li>
+        <li class="elv-part" style="--n:37"><a class="elv-link" href="https://elevenlabs.io/agents"><svg class="elv-wide" viewBox="0 0 37 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 39.1V60.9M4.5 29.6V70.4M5.5 23.7V76.3M6.5 26.5V73.5M7.5 20.1V79.9M8.5 25.9V74.1M9.5 16.9V83.1M10.5 30.8V69.2M11.5 38.8V61.2M12.5 35.6V64.4M13.5 27.8V72.2M14.5 36V64M15.5 38.4V61.6M16.5 36.3V63.7M17.5 37.3V62.7M18.5 25.3V74.7M19.5 6V94M20.5 21.3V78.7M21.5 30.6V69.4M22.5 43.6V56.4M23.5 37.5V62.5M24.5 32V68M25.5 22.5V77.5M26.5 34.1V65.9M27.5 36.6V63.4M28.5 33V67M29.5 43.7V56.3M30.5 44.5V55.5M31.5 42.1V57.9M32.5 43.4V56.6M33.5 45.4V54.6M34.5 50V50.1M35.5 50V50.1M36.5 50V50.1"/></svg><svg class="elv-tall" viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0.5H50.1M50 1.5H50.1M23.7 2.5H76.3M20.1 3.5H79.9M16.9 4.5H83.1M27.8 5.5H72.2M36 6.5H64M6 7.5H94M17.4 8.5H82.6M22.5 9.5H77.5M29.7 10.5H70.3M33 11.5H67M42.1 12.5H57.9M50 13.5H50.1M50 14.5H50.1"/></svg><span class="elv-word">ElevenAgents</span></a></li>
+        <li class="elv-part" style="--n:21"><a class="elv-link" href="https://elevenlabs.io/studio-editor"><svg class="elv-wide" viewBox="0 0 21 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 47.4V52.6M4.5 44.8V55.2M5.5 42.6V57.4M6.5 44.5V55.5M7.5 45.7V54.3M8.5 33.9V66.1M9.5 11.3V88.7M10.5 26V74M11.5 38.3V61.7M12.5 41.5V58.5M13.5 38.4V61.6M14.5 31.9V68.1M15.5 22.3V77.7M16.5 27.6V72.4M17.5 40.3V59.7M18.5 50V50.1M19.5 50V50.1M20.5 50V50.1"/></svg><svg class="elv-tall" viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0.5H50.1M50 1.5H50.1M47.4 2.5H52.6M42.6 3.5H57.4M44.6 4.5H55.4M45.7 5.5H54.3M11.3 6.5H88.7M21.3 7.5H78.7M38.3 8.5H61.7M41.4 9.5H58.6M31.9 10.5H68.1M22.3 11.5H77.7M27.6 12.5H72.4M50 13.5H50.1M50 14.5H50.1"/></svg><span class="elv-word">Studio</span></a><svg class="elv-dots elv-tail" style="--m:5" viewBox="0 0 5 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 50V50.1M4.5 50V50.1"/></svg></li>
+        <li class="elv-part" style="--n:18"><svg class="elv-dots elv-lead" style="--m:5" viewBox="0 0 5 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 50V50.1M4.5 50V50.1"/></svg><a class="elv-link" href="https://elevenlabs.io/docs/overview/intro"><svg class="elv-wide" viewBox="0 0 18 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 47.3V52.7M4.5 37.3V62.7M5.5 38.9V61.1M6.5 22.3V77.7M7.5 10.4V89.6M8.5 18V82M9.5 23.6V76.4M10.5 41V59M11.5 40V60M12.5 42.5V57.5M13.5 39.8V60.2M14.5 47V53M15.5 50V50.1M16.5 50V50.1M17.5 50V50.1"/></svg><svg class="elv-tall" viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0.5H50.1M50 1.5H50.1M47.3 2.5H52.7M37.3 3.5H62.7M38.9 4.5H61.1M22.3 5.5H77.7M10.4 6.5H89.6M18 7.5H82M23.6 8.5H76.4M40 9.5H60M42.6 10.5H57.4M39.8 11.5H60.2M42.4 12.5H57.6M50 13.5H50.1M50 14.5H50.1"/></svg><span class="elv-word">Docs</span></a></li>
+        <li class="elv-part" style="--n:22"><a class="elv-link" href="https://elevenlabs.io/pricing"><svg class="elv-wide" viewBox="0 0 22 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 46.2V53.8M4.5 33.7V66.3M5.5 36.1V63.9M6.5 19V81M7.5 25.1V74.9M8.5 10.4V89.6M9.5 14.4V85.6M10.5 40.4V59.6M11.5 30.1V69.9M12.5 34V66M13.5 31.2V68.8M14.5 26.8V73.2M15.5 36.1V63.9M16.5 43.6V56.4M17.5 44.3V55.7M18.5 48.2V51.8M19.5 50V50.1M20.5 50V50.1M21.5 50V50.1"/></svg><svg class="elv-tall" viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0.5H50.1M50 1.5H50.1M46.2 2.5H53.8M33.7 3.5H66.3M19 4.5H81M10.4 5.5H89.6M20.7 6.5H79.3M30.1 7.5H69.9M35.3 8.5H64.7M26.8 9.5H73.2M32.8 10.5H67.2M43.6 11.5H56.4M44.3 12.5H55.7M50 13.5H50.1M50 14.5H50.1"/></svg><span class="elv-word">Pricing</span></a></li>
+        <li class="elv-part" style="--n:24"><a class="elv-link" href="https://elevenlabs.io/careers"><svg class="elv-wide" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 47V53M4.5 41.6V58.4M5.5 37.6V62.4M6.5 40.8V59.2M7.5 33.8V66.2M8.5 37V63M9.5 39.4V60.6M10.5 34V66M11.5 22.7V77.3M12.5 26.7V73.3M13.5 14.8V85.2M14.5 25.2V74.8M15.5 15.2V84.8M16.5 28.5V71.5M17.5 38.1V61.9M18.5 41.5V58.5M19.5 42.5V57.5M20.5 47.6V52.4M21.5 50V50.1M22.5 50V50.1M23.5 50V50.1"/></svg><svg class="elv-tall" viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0.5H50.1M50 1.5H50.1M41.6 2.5H58.4M37.6 3.5H62.4M33.8 4.5H66.2M38 5.5H62M34 6.5H66M22.7 7.5H77.3M14.8 8.5H85.2M24.3 9.5H75.7M28.5 10.5H71.5M38.1 11.5H61.9M42.5 12.5H57.5M50 13.5H50.1M50 14.5H50.1"/></svg><span class="elv-word">Careers</span></a></li>
+        <li class="elv-part" style="--n:21"><a class="elv-link" href="https://elevenlabs.io/safety"><svg class="elv-wide" viewBox="0 0 21 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 48V52M4.5 46.5V53.5M5.5 42.1V57.9M6.5 36.9V63.1M7.5 24.5V75.5M8.5 35.4V64.6M9.5 45.6V54.4M10.5 45.2V54.8M11.5 46.2V53.8M12.5 47.1V52.9M13.5 46.3V53.7M14.5 43.9V56.1M15.5 37.1V62.9M16.5 39.3V60.7M17.5 41.7V58.3M18.5 50V50.1M19.5 50V50.1M20.5 50V50.1"/></svg><svg class="elv-tall" viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0.5H50.1M50 1.5H50.1M48 2.5H52M42.1 3.5H57.9M36.9 4.5H63.1M24.5 5.5H75.5M35.4 6.5H64.6M45.2 7.5H54.8M46.2 8.5H53.8M47.3 9.5H52.7M43.9 10.5H56.1M37.1 11.5H62.9M39.3 12.5H60.7M50 13.5H50.1M50 14.5H50.1"/></svg><span class="elv-word">Safety</span></a></li>
+        <li class="elv-part" style="--n:20"><a class="elv-link" href="https://elevenlabs.io/terms-of-use"><svg class="elv-wide" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 47.1V52.9M4.5 41.9V58.1M5.5 40.5V59.5M6.5 30.7V69.3M7.5 26.2V73.8M8.5 32.1V67.9M9.5 39.5V60.5M10.5 41V59M11.5 39.3V60.7M12.5 42.2V57.8M13.5 41.1V58.9M14.5 44.7V55.3M15.5 45.2V54.8M16.5 48.5V51.5M17.5 50V50.1M18.5 50V50.1M19.5 50V50.1"/></svg><svg class="elv-tall" viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0.5H50.1M50 1.5H50.1M47.1 2.5H52.9M40.5 3.5H59.5M30.7 4.5H69.3M26.2 5.5H73.8M32.1 6.5H67.9M39.5 7.5H60.5M42.1 8.5H57.9M39.3 9.5H60.7M41.1 10.5H58.9M44.7 11.5H55.3M45.2 12.5H54.8M50 13.5H50.1M50 14.5H50.1"/></svg><span class="elv-word">Terms</span></a></li>
+        <li class="elv-part" style="--n:23"><a class="elv-link" href="https://elevenlabs.io/privacy-policy"><svg class="elv-wide" viewBox="0 0 23 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 48.1V51.9M4.5 41.1V58.9M5.5 42.3V57.7M6.5 32.9V67.1M7.5 36.2V63.8M8.5 28V72M9.5 34.1V65.9M10.5 40.1V59.9M11.5 41.5V58.5M12.5 42.2V57.8M13.5 37.3V62.7M14.5 43V57M15.5 44V56M16.5 42.8V57.2M17.5 34.9V65.1M18.5 37.8V62.2M19.5 43.3V56.7M20.5 50V50.1M21.5 50V50.1M22.5 50V50.1"/></svg><svg class="elv-tall" viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0.5H50.1M50 1.5H50.1M41.1 2.5H58.9M43.4 3.5H56.6M32.9 4.5H67.1M28 5.5H72M34.1 6.5H65.9M40.1 7.5H59.9M37.3 8.5H62.7M40.6 9.5H59.4M42.8 10.5H57.2M34.9 11.5H65.1M37.8 12.5H62.2M50 13.5H50.1M50 14.5H50.1"/></svg><span class="elv-word">Privacy</span></a><svg class="elv-dots elv-tail" style="--m:40" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 50V50.1M1.5 50V50.1M2.5 50V50.1M3.5 50V50.1M4.5 50V50.1M5.5 50V50.1M6.5 50V50.1M7.5 50V50.1M8.5 50V50.1M9.5 50V50.1M10.5 50V50.1M11.5 50V50.1M12.5 50V50.1M13.5 50V50.1M14.5 50V50.1M15.5 50V50.1M16.5 50V50.1M17.5 50V50.1M18.5 50V50.1M19.5 50V50.1M20.5 50V50.1M21.5 50V50.1M22.5 50V50.1M23.5 50V50.1M24.5 50V50.1M25.5 50V50.1M26.5 50V50.1M27.5 50V50.1M28.5 50V50.1M29.5 50V50.1M30.5 50V50.1M31.5 50V50.1M32.5 50V50.1M33.5 50V50.1M34.5 50V50.1M35.5 50V50.1M36.5 50V50.1M37.5 50V50.1M38.5 50V50.1M39.5 50V50.1"/></svg></li>
+      </ul>
+    </nav>
+    <p class="elv-note">Concept. Not made by ElevenLabs.</p>
+  </div>
+</footer>
+
+<script type="module">
+// One rule: a word is said out loud, letter by letter. Touch one and the others go quiet for it.
+const foot = document.querySelector('.elv'), line = foot.querySelector('.elv-line');
+const links = [...foot.querySelectorAll('.elv-link')];
+const labels = links.map((a) => a.querySelector('.elv-word'));
+const seconds = labels.map((l) => .3 + l.textContent.length * .05); // about as long as it takes to say
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const ARRIVE = 2.6;
+
+// the same voice drawn twice: along the page, and down it on phones
+const read = (kind, mark) => {
+  let at = 0;
+  const words = links.map((a) => {
+    const path = a.querySelector(`.elv-${kind} path`), red = path.cloneNode();
+    red.setAttribute('class', 'elv-red');
+    red.setAttribute('d', '');
+    path.after(red);
+    const bars = [...path.getAttribute('d').matchAll(mark)].map((m, k) => ({ k, at: at++, loud: 50 - m[1], size: 1, said: false }));
+    const heard = bars.filter((b) => b.loud > 0), from = heard[0].k, to = heard.at(-1).k + 1;
+    for (const b of bars) b.u = (b.k + .5 - from) / (to - from); // how far into the word it is
+    return { path, red, bars, from: bars[from].at, to: bars[from].at + to - from, stale: false };
+  });
+  return { words, length: at, tall: kind === 'tall' };
+};
+const wide = read('wide', /M[\d.]+ ([\d.]+)V/g), tall = read('tall', /M([\d.]+) [\d.]+H/g);
+let voice = wide;
+
+let mode = 'rest', word = -1, live = -1, turn = 0, began = 0, last = 0, frame = 0, next = 0, seen = false, met = false;
+
+function draw(w, i) {
+  let ink = '', red = '';
+  for (const b of w.bars) {
+    const h = Math.min(49, b.loud * b.size), a = (50 - h).toFixed(1), z = (50 + Math.max(h, .1)).toFixed(1);
+    const bar = voice.tall ? `M${a} ${b.k}.5H${z}` : `M${b.k}.5 ${a}V${z}`;
+    if (b.said) red += bar;
+    if (!b.said || i !== live) ink += bar;
+  }
+  w.path.setAttribute('d', ink);
+  w.red.setAttribute('d', red);
+  w.stale = false;
+}
+const all = (size) => voice.words.forEach((w, i) => { for (const b of w.bars) b.size = size; draw(w, i); });
+
+// give the red to one word, or to none
+function light(i, how) {
+  if (i !== live) {
+    if (live >= 0) { links[live].removeAttribute('data-live'); voice.words[live].stale = true; }
+    live = i;
+    if (i >= 0) { for (const b of voice.words[i].bars) b.said = false; voice.words[i].stale = true; }
+  }
+  if (i >= 0 && links[i].dataset.live !== how) links[i].dataset.live = how;
+}
+
+function step(now) {
+  frame = 0;
+  const dt = Math.min(.05, (now - last) / 1000), t = (now - began) / 1000, calm = still.matches;
+  last = now;
+  const head = t / ARRIVE * voice.length;                 // where the voice is when it says the whole line
+  const part = calm ? 1 : t / seconds[word];              // how much of its one word it has said
+  if (mode === 'first') light(voice.words.findIndex((w) => head >= w.from && head < w.to), 'pass');
+  if (word >= 0) { labels[word].style.setProperty('--said', `${(part * 100).toFixed(1)}%`); light(word, part < 1 ? 'say' : 'said'); }
+
+  let busy = mode === 'first' || mode === 'alone' || mode === 'say' && part < 1;
+  voice.words.forEach((w, i) => {
+    let moved = w.stale;
+    for (const b of w.bars) {
+      let to = mode === 'say' ? .1 : 1, ago = -1;         // the others keep quiet only while you hold a word
+      if (mode === 'first') { ago = (head - b.at) / voice.length * ARRIVE; if (ago < 0) to = 0; }
+      if (i === word) { ago = (part - b.u) * seconds[i]; if (ago >= 0) to = 1.1; }
+      if (ago >= 0 && !calm) to += .3 * Math.exp(-ago / .12);
+      if (i === live && !b.said && ago >= 0 && b.loud > 0) b.said = moved = true;
+      const gap = to - b.size;
+      if (Math.abs(gap) < .002) { if (gap) { b.size = to; moved = true; } continue; }
+      b.size += calm ? gap : gap * (1 - Math.exp(-dt * (gap > 0 ? 22 : 9)));
+      moved = true;
+    }
+    if (moved) { draw(w, i); busy = true; }
+  });
+  if (mode === 'first' && t > ARRIVE + .4) go('rest', -1, 5000);
+  else if (mode === 'alone' && t > seconds[word] + .9) go('rest', -1, 4500);
+  if (busy) wake();
+}
+function wake() { if (!frame && seen) { last = performance.now(); frame = requestAnimationFrame(step); } }
+function go(what, i = -1, pause = 0) {
+  mode = what; word = i; began = performance.now();
+  line.toggleAttribute('data-held', what === 'say');
+  light(i, 'say');
+  clearTimeout(next);
+  // left alone, it says the words itself, one now and then, and stops at the last
+  if (pause && !still.matches) next = setTimeout(() => { if (seen && mode === 'rest' && turn < links.length) go('alone', turn++); }, pause);
+  wake();
+}
+
+function say(link) {
+  const i = links.indexOf(link);
+  if (mode === 'say' && i === word) return;
+  met = true;
+  go('say', i);
+}
+// let go, and a word that is still held some other way gets its turn back
+function hush(held) {
+  const other = links.find((l) => l.matches(held));
+  if (other) say(other);
+  else if (mode === 'say') go('rest', -1, 4500);
+}
+const linkOf = (e) => e.target.closest?.('.elv-link'), touch = (e) => e.pointerType === 'touch';
+foot.addEventListener('pointerover', (e) => { if (touch(e)) return; const l = linkOf(e); l ? say(l) : hush(':focus-visible'); });
+foot.addEventListener('pointerleave', (e) => { if (!touch(e)) hush(':focus-visible'); });
+foot.addEventListener('pointerdown', (e) => { const l = linkOf(e); if (l && touch(e)) say(l); });
+for (const end of ['pointerup', 'pointercancel']) foot.addEventListener(end, (e) => { if (touch(e)) hush(':focus-visible'); });
+foot.addEventListener('focusin', (e) => { const l = linkOf(e); if (l?.matches(':focus-visible')) say(l); });
+foot.addEventListener('focusout', (e) => { if (!foot.contains(e.relatedTarget)) hush(matchMedia('(hover: hover)').matches ? ':hover' : ':not(*)'); });
+
+new ResizeObserver(() => {
+  const now = foot.clientWidth < 520 ? tall : wide;
+  if (now === voice) return;
+  all(1); voice = now; all(1); wake();
+}).observe(foot);
+
+let late = 0;
+const arrive = () => { clearTimeout(late); if (!met) { met = true; go('first'); } };
+new IntersectionObserver(([e]) => {
+  const was = seen;
+  seen = e.isIntersecting;
+  if (!seen) {
+    cancelAnimationFrame(frame); frame = 0; clearTimeout(next); clearTimeout(late); turn = 0;
+    if (mode !== 'say') { mode = 'rest'; word = -1; light(-1); }
+    all(1);
+    return;
+  }
+  if (mode === 'say') { wake(); return; }
+  if (still.matches) return;
+  if (met) { if (!was) go('rest', -1, 2500); return; }
+  if (!was) { all(0); late = setTimeout(arrive, 1500); }  // still a flat line when its first edge shows
+  const view = e.rootBounds?.height ?? innerHeight;     // a zoomed-in window may never hold 40% of the footer
+  if (e.intersectionRatio >= .4 || e.intersectionRect.height >= view * .5) arrive();
+}, { threshold: [0, .1, .2, .3, .4] }).observe(foot);
+
+foot.dataset.on = '';
+</script>
+</body>
+</html>

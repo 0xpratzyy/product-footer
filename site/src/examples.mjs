@@ -2,9 +2,9 @@
 // `plain` holds link labels word for word: they are what moves into the real footer. `mid` is their colour on the way.
 export const examples = [
   {
-    key: 'spotify', dir: 'spotify-lyrics', name: 'Spotify', url: 'https://www.spotify.com', bg: '#1c9148', mid: '#ffffff',
-    is: 'Spotify is about music.', so: 'So the links are song lyrics.',
-    plain: [['Web Player', 'Premium plans', 'Import your music'], ['For the Record', 'For Artists', 'Support'], ['Legal', 'Privacy Policy']],
+    key: 'elevenlabs', dir: 'elevenlabs-voices', name: 'ElevenLabs', url: 'https://elevenlabs.io', bg: '#ffffff', mid: '#131313',
+    is: 'ElevenLabs makes voices.', so: 'So the links are words being said.',
+    plain: [['Text to Speech', 'Voice Cloning', 'ElevenAgents', 'Studio'], ['Docs', 'Pricing', 'Careers'], ['Safety', 'Terms', 'Privacy']],
   },
   {
     key: 'refs', dir: 'refs-timeline', name: 'Refs', url: 'https://refs.video', bg: '#070707', mid: '#efefef', css: '.lf-in{border-top:0}',
@@ -12,9 +12,9 @@ export const examples = [
     plain: [['Archive', 'Channels', 'Add to Claude', 'Pricing'], ['About', 'Blog', 'Method'], ['Source policy', 'Terms', 'Privacy']],
   },
   {
-    key: 'duolingo', dir: 'duolingo-path', name: 'Duolingo', url: 'https://www.duolingo.com', bg: '#ffffff', mid: '#3c3c3c',
-    is: 'Duolingo is about lessons.', so: 'So the links are lessons.',
-    plain: [['Courses', 'Podcast', 'Blog', 'Store'], ['Research', 'Careers', 'Duolingo FAQs'], ['Terms', 'Privacy']],
+    key: 'stripe', dir: 'stripe-receipt', name: 'Stripe', url: 'https://stripe.com', bg: '#22297c', mid: '#7a85e6',
+    is: 'Stripe is about payments.', so: 'So the links are lines on a receipt.',
+    plain: [['Payments', 'Billing', 'Connect'], ['Pricing', 'Documentation', 'Customer stories', 'Get support', 'Newsroom'], ['Careers', 'Privacy and terms']],
   },
   {
     key: 'gamelooks', dir: 'gamelooks-frame', name: 'GameLooks', url: 'https://gamelooks.dev', bg: '#1a221a', mid: '#e9ddbd', css: '.gax{border-top:0}',

@@ -20,7 +20,7 @@ const pair = (back, front, gap = 64, more = '') => `<svg viewBox="0 0 220 340" a
 const tail = `<path class="tail" fill="none" stroke="${ink}" stroke-width="17" stroke-linecap="round" d="M150 -60C158 70 132 168 172 206C204 234 218 190 196 178"/>`
 
 const links = [
-  ['Examples', '#spotify', pair(wellie, hightop)], // one of each
+  ['Examples', '#elevenlabs', pair(wellie, hightop)], // one of each
   ['Get it free', '#get', pair(bare('#a9663f', '#80492a', red), bare('#b87348', '#80492a', red), 62)],
   ['Refs', 'https://refs.video', pair(chelsea, chelsea)], // clapperboard stripes
   ['GameLooks', 'https://gamelooks.dev', pair(pixel, pixel, 84)],
