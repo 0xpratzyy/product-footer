@@ -30,3 +30,26 @@ const links = [
 const defs = `<svg class="defs" aria-hidden="true"><defs><pattern id="clap" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path fill="${cream}" d="M0 0h44v44H0z"/><path fill="${ink}" d="M0 0h44v22H0z"/></pattern><pattern id="pin" x="-24" width="12" height="12" patternUnits="userSpaceOnUse"><path fill="#33353b" d="M0 0h12v12H0z"/><path fill="#8d929e" d="M5 0h2v12H5z"/></pattern></defs></svg>`
 
 export const feet = `${defs}<ul class="feet">${links.map(([label, href, art], i) => `<li style="--i:${i}"><a href="${href}"${href === '#get' ? ' class="bare"' : ''}>${art}<span>${label}</span></a></li>`).join('')}</ul>`
+
+// Behind the first screen: ripples in the sand, and a barefoot walk that ends at the button.
+const lines = Array.from({ length: 34 }, (_, n) => {
+  let d = ''
+  for (let x = 0; x <= 1600; x += 40) {
+    const u = x / 1600, y = n * 28 - 14 + 26 * Math.sin(u * 5.2 + n * .13) + 13 * Math.sin(u * 11 - n * .31 + 1.4) + 7 * Math.sin(u * 23 + n * .7)
+    d += `${x ? 'L' : 'M'}${x} ${y.toFixed(1)}`
+  }
+  return d
+}).join('')
+export const sand = `<svg class="sand" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${lines}"/></svg>`
+
+const print = '<path d="M-8 -13C-12 -5 -5 4 -7 15C-9 30 9 31 9 16C9 5 14 0 12 -11C10 -22 -5 -23 -8 -13Z"/><ellipse cx="-7" cy="-27" rx="4.800" ry="6.200"/><circle cx="1.500" cy="-29" r="3.400"/><circle cx="7.500" cy="-27" r="3"/><circle cx="12.300" cy="-23" r="2.600"/><circle cx="15.500" cy="-18" r="2.200"/>'
+// the way there, from the far left to just under the button (0 0)
+const way = (t) => { const k = 1 - t, p = [[-1040, -30], [-560, 130], [0, 128], [0, 42]]; return [0, 1].map((i) => k ** 3 * p[0][i] + 3 * k * k * t * p[1][i] + 3 * k * t * t * p[2][i] + t ** 3 * p[3][i]) }
+const steps = []
+for (let t = 0, gone = 52, was = way(0); t <= 1; t += .001) {
+  const at = way(t); gone += Math.hypot(at[0] - was[0], at[1] - was[1])
+  if (gone >= 52) { gone = 0; steps.push([...at, Math.atan2(at[1] - was[1], at[0] - was[0]) || 0]) }
+  was = at
+}
+steps[0][2] = steps[1][2]
+export const walk = `<svg class="walk" viewBox="-1040 -80 1080 280" aria-hidden="true">${[...steps.slice(0, -1), [0, 42, -Math.PI / 2], [0, 42, -Math.PI / 2]].map(([x, y, a], i) => { const side = i % 2 ? 1 : -1; return `<g style="--n:${i}" transform="translate(${(x - Math.sin(a) * 14 * side).toFixed(1)} ${(y + Math.cos(a) * 14 * side).toFixed(1)}) rotate(${(a * 180 / Math.PI + 90 + 7 * side).toFixed(1)}) scale(${side} 1)">${print}</g>` }).join('')}</svg>`

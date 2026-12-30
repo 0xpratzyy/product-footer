@@ -20,7 +20,7 @@ Five ways it goes wrong:
 - **Decoration.** The idea sits next to the links. Delete the art and an ordinary footer is left.
 - **Category cliché.** A terminal for a developer tool, a globe for anything global, a node graph for anything AI, a chat bubble for a chatbot. True of the category, so it says nothing about this product.
 - **Costume.** A replica so faithful that someone looking for Privacy has to work out how it operates first.
-- **Cockpit.** Invented readouts to fill the instrument: coordinates, version numbers, "all systems operational". A made-up number is a small lie at the bottom of every page.
+- **Cockpit.** Readouts to fill the instrument: coordinates, percentages, sizes, colour chips, version numbers, "all systems operational". Made up, they are small lies. True, they are still clutter: a row like `left 0% top 0% wide 100%` tells a visitor nothing they came for.
 - **Shouting.** Brighter and busier than the page above it. A footer is where the page comes to rest. It should be quiet until someone touches it.
 
 ## Workflow
@@ -36,7 +36,7 @@ Write down, from what you saw:
 - **The marks.** The small native notation an insider would recognise: `V1`, a bar number, a perforation, a hunk header, a seat row.
 - **The gesture.** What do users do to it all day? Scrub, tear, thread, drag, tick, stamp.
 - **Its own artwork and words.** Drawings, cutouts, icons and sentences already on the site. A line the product has already written about itself beats a new one, and its own artwork can sometimes be the links.
-- **The true facts.** Real numbers and strings the footer could carry: a runtime, a count the site already shows, a founding year, a licence. Note where each came from.
+- **The facts, if any.** A number earns a place only when a visitor would want it or the idea can't be read without it, like the times on a ruler. Most footers need none. Note where each one came from.
 
 ### 2. Find three candidates, then pick
 
@@ -51,7 +51,6 @@ Fill in this table for each one:
 | A link's size or place comes from | in and out points on a ruler |
 | The part that moves, and what it does to a link | the playhead, which lights the clip it crosses |
 | What the visitor can do to it | scrub it |
-| The true number | 44 s, the length of the product's own film |
 | The closing line | "End of reel" |
 
 Then put each through four tests:
@@ -85,7 +84,7 @@ Borrow the **structure and marks** of the real thing (its rows, ruler, spacing, 
 
 **Nothing at rest should look picked.** The brightest spot must not be something you can't click, and no link should look like the current page because the moving part happens to be parked there. And if the parts carry numbers, make sure a stranger won't read them as facts about that link.
 
-Two or three native marks are enough to be recognised. Each one after that is something a visitor has to read past. When it feels nearly there, take one away.
+**No extras.** Two or three native marks are enough to be recognised. Then point at everything that isn't a link, the name, the one sentence or the legal line, and ask what a visitor would lose without it. If the answer is "nothing, but it looks technical", delete it: live readouts, swatches, status dots, counters, serial numbers, clocks.
 
 Height: roughly 400 to 600px on a laptop. A footer taller than the screen can't be seen as one thing.
 
@@ -119,7 +118,7 @@ Fix every FAIL and read every WARN. The script can't tell whether the footer is 
 - Covering the wordmark, would someone who uses this product name it from the still?
 - Would someone who has never used it find Privacy straight away?
 - Beside the page above, does it belong: same type, same line weight, and quieter?
-- What is the first thing you'd remove? Remove it.
+- What is the first thing you'd remove? Remove it. Is there any number, chip or label nobody asked for? Remove that too.
 - On the phone, is it still the idea, or did it turn into a list?
 - As a thumbnail, does the idea still show, or has it gone grey?
 - With nothing touched, does any link look selected?
@@ -127,7 +126,7 @@ Fix every FAIL and read every WARN. The script can't tell whether the footer is 
 
 ### 8. Hand over
 
-Tell the user, briefly: the idea in a sentence, what moves and why, the runners-up in a line each, where every number came from, any links you assumed, and what you checked with the result.
+Tell the user, briefly: the idea in a sentence, what moves and why, the runners-up in a line each, where any number came from, any links you assumed, and what you checked with the result.
 
 ## Fitting in
 

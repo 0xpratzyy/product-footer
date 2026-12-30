@@ -74,16 +74,11 @@ body { margin: 0; background: #fff; }
 
 .gax .gax-stage:has(.gax-mark:hover) .gax-lit .gax-mark { color: var(--paper); }
 
-.gax .gax-end { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px 48px; max-width: 2240px; margin: 0 auto; padding: 0 32px; min-height: 84px; border-top: 1px solid var(--line); }
+.gax .gax-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 48px; max-width: 2240px; margin: 0 auto; padding: 0 32px; min-height: 84px; border-top: 1px solid var(--line); }
 .gax .gax-fine { display: flex; flex-wrap: wrap; gap: 0 26px; }
 .gax .gax-fine a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; }
 .gax .gax-fine a:hover, .gax .gax-fine a:focus-visible { text-decoration-color: var(--ink); }
 .gax .gax-note { font-size: 13.5px; line-height: 1.45; color: var(--soft); max-width: 46ch; }
-.gax .gax-num { display: flex; align-items: center; gap: 16px; font: 500 14px/20px "Gax Pixel", "Geist Pixel", ui-monospace, monospace; color: var(--soft); }
-.gax .gax-num div { display: flex; gap: 6px; }
-.gax .gax-num b { font-weight: 500; color: var(--ink); min-width: 4ch; }
-.gax .gax-sw i { width: 20px; height: 20px; background: #1c2c28; }
-.gax .gax-num .gax-sw { gap: 0; }
 
 @media (max-width: 1299px) { .gax .gax-part span { font-size: 13.5px; padding: 3px 8px 4px; } }
 @media (min-width: 1600px) {
@@ -97,13 +92,11 @@ body { margin: 0; background: #fff; }
   .gax .gax-line { font-size: 40px; margin-top: 10px !important; }
   .gax .gax-part span { font-size: 14px; padding: 2px 8px 3px; }
   .gax [data-part=worlds]{--l:38;--t:8;--w:30;--h:43;z-index:51}.gax [data-part=looks]{--l:69;--t:20;--w:15;--h:30;z-index:50}.gax [data-part=ui]{--l:82;--t:4;--w:16;--h:23;z-index:27}.gax [data-part=tags]{--l:4;--t:41;--w:30;--h:29;z-index:70}.gax [data-part=fixes]{--l:40;--t:47;--w:14;--h:24;z-index:71}.gax [data-part=make]{--l:74;--t:37;--w:24;--h:43;z-index:80}.gax [data-part=pricing]{--l:52;--t:48;--w:20;--h:28;z-index:76}.gax [data-part=words]{--l:12;--t:67;--w:16;--h:25;z-index:92}.gax [data-part=characters]{--l:28;--t:62;--w:20;--h:34;z-index:96}.gax [data-part=effects]{--l:50;--t:75;--w:16;--h:22;z-index:97}.gax [data-part=connect]{--l:68;--t:90;--w:30;--h:8;z-index:98}.gax [data-part=games]{--l:4;--t:91;--w:10;--h:7;z-index:98}
-  .gax .gax-end { grid-template-columns: 1fr auto; padding: 14px 28px 18px; }
-  .gax .gax-note { grid-row: 2; grid-column: 1 / -1; max-width: none; }
+  .gax .gax-end { padding: 14px 28px 18px; }
+  .gax .gax-note { max-width: none; }
 }
 @media (max-width: 860px) {
-  .gax .gax-end { grid-template-columns: 1fr; }
   .gax .gax-line { font-size: 32px; }
-  .gax .gax-note { grid-row: auto; }
 }
 @media (max-width: 639px) {
   .gax .gax-m { display: none; } .gax .gax-n { display: block; }
@@ -113,13 +106,10 @@ body { margin: 0; background: #fff; }
   .gax [data-part=worlds]{--l:5;--t:22;--w:57;--h:22;z-index:44}.gax [data-part=ui]{--l:66;--t:18;--w:30;--h:12;z-index:30}.gax [data-part=looks]{--l:66;--t:30;--w:30;--h:16;z-index:46}.gax [data-part=tags]{--l:5;--t:45;--w:52;--h:15;z-index:60}.gax [data-part=fixes]{--l:62;--t:48;--w:34;--h:12;z-index:60}.gax [data-part=pricing]{--l:5;--t:60;--w:44;--h:17;z-index:77}.gax [data-part=make]{--l:55;--t:61;--w:41;--h:18;z-index:79}.gax [data-part=words]{--l:5;--t:79;--w:29;--h:13;z-index:92}.gax [data-part=characters]{--l:36;--t:78;--w:30;--h:16;z-index:94}.gax [data-part=effects]{--l:69;--t:80;--w:29;--h:13;z-index:93}.gax [data-part=connect]{--l:38;--t:93;--w:58;--h:6;z-index:99}.gax [data-part=games]{--l:5;--t:93;--w:22;--h:6;z-index:99}
   .gax .gax-end { padding: 12px 20px 24px; gap: 14px; }
   .gax .gax-fine { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .gax .gax-num { gap: 12px; font-size: 13px; }
 }
 @media (max-width: 379px) {
   .gax .gax-line { font-size: 34px; }
   .gax .gax-part span { font-size: 12.5px; padding: 2px 6px 3px; }
-  .gax .gax-num { justify-content: space-between; gap: 6px; font-size: 12px; }
-  .gax .gax-num div { gap: 4px; } .gax .gax-sw i { width: 14px; }
 }
 
 </style>
@@ -197,18 +187,18 @@ body { margin: 0; background: #fff; }
     <div class="gax-side gax-bl" aria-hidden="true"><i></i></div>
     <nav aria-label="Footer">
       <ul role="list">
-<li><a class="gax-part" data-part="games" data-c="#1a221a #3e4235 #506753" href="https://gamelooks.dev/games"><span>Games</span></a></li>
-<li><a class="gax-part" data-part="worlds" data-c="#1a221a #e9ddbd #506753" href="https://gamelooks.dev/worlds"><span>Worlds</span></a></li>
-<li><a class="gax-part" data-part="looks" data-c="#1a221a #3a5044 #61795a" href="https://gamelooks.dev/looks"><span>Effect sets</span></a></li>
-<li><a class="gax-part" data-part="ui" data-c="#3e4235 #1a221a #e9ddbd" href="https://gamelooks.dev/game-ui"><span>Game UI</span></a></li>
-<li><a class="gax-part" data-part="tags" data-c="#33483d #61795a #1b2821" href="https://gamelooks.dev/tags"><span>Games by style</span></a></li>
-<li><a class="gax-part" data-part="fixes" data-c="#2d3221 #626342 #897f52" href="https://gamelooks.dev/fixes"><span>Fix a look</span></a></li>
-<li><a class="gax-part" data-part="words" data-c="#4d5c49 #2a3d33 #999e74" href="https://gamelooks.dev/words"><span>Words to use</span></a></li>
-<li><a class="gax-part" data-part="characters" data-c="#283830 #4d5c49 #999e74" href="https://gamelooks.dev/characters"><span>Characters</span></a></li>
-<li><a class="gax-part" data-part="effects" data-c="#3a4d38 #cea25d #ebc77b" href="https://gamelooks.dev/effects"><span>Effects</span></a></li>
-<li><a class="gax-part" data-part="pricing" data-c="#1c2d22 #504b2f #b6d18f" href="https://gamelooks.dev/pricing"><span>Pricing</span></a></li>
-<li><a class="gax-part" data-part="make" data-c="#1c2d22 #61795a #374d41" href="https://gamelooks.dev/make"><span>Make a game</span></a></li>
-<li><a class="gax-part" data-part="connect" data-c="#24342c #e9ddbd #405147" href="https://gamelooks.dev/connect"><span>Add to your agent</span></a></li>
+<li><a class="gax-part" data-part="games" href="https://gamelooks.dev/games"><span>Games</span></a></li>
+<li><a class="gax-part" data-part="worlds" href="https://gamelooks.dev/worlds"><span>Worlds</span></a></li>
+<li><a class="gax-part" data-part="looks" href="https://gamelooks.dev/looks"><span>Effect sets</span></a></li>
+<li><a class="gax-part" data-part="ui" href="https://gamelooks.dev/game-ui"><span>Game UI</span></a></li>
+<li><a class="gax-part" data-part="tags" href="https://gamelooks.dev/tags"><span>Games by style</span></a></li>
+<li><a class="gax-part" data-part="fixes" href="https://gamelooks.dev/fixes"><span>Fix a look</span></a></li>
+<li><a class="gax-part" data-part="words" href="https://gamelooks.dev/words"><span>Words to use</span></a></li>
+<li><a class="gax-part" data-part="characters" href="https://gamelooks.dev/characters"><span>Characters</span></a></li>
+<li><a class="gax-part" data-part="effects" href="https://gamelooks.dev/effects"><span>Effects</span></a></li>
+<li><a class="gax-part" data-part="pricing" href="https://gamelooks.dev/pricing"><span>Pricing</span></a></li>
+<li><a class="gax-part" data-part="make" href="https://gamelooks.dev/make"><span>Make a game</span></a></li>
+<li><a class="gax-part" data-part="connect" href="https://gamelooks.dev/connect"><span>Add to your agent</span></a></li>
       </ul>
     </nav>
   </div>
@@ -224,21 +214,16 @@ body { margin: 0; background: #fff; }
       </ul>
     </nav>
     <p class="gax-note">Pictures of games, sites and videos belong to their makers and load from their own pages.</p>
-    <div class="gax-num" aria-hidden="true">
-      <div>left <b data-n="l">0%</b></div><div>top <b data-n="t">0%</b></div><div>wide <b data-n="w">100%</b></div><div>high <b data-n="h">100%</b></div>
-      <div class="gax-sw"><i style="background:#1a221a"></i><i style="background:#3e4235"></i><i style="background:#506753"></i></div>
-    </div>
   </div>
 </footer>
 <script type="module">
 const footer = document.querySelector('.gax')
 const stage = footer.querySelector('.gax-stage'), parts = [...stage.querySelectorAll('.gax-part')]
-const nums = Object.fromEntries([...footer.querySelectorAll('[data-n]')].map((b) => [b.dataset.n, b])), cells = [...footer.querySelectorAll('.gax-sw i')]
-const still = matchMedia('(prefers-reduced-motion: reduce)'), KEYS = ['l', 't', 'w', 'h'], WHOLE = [0, 0, 100, 100], colours = cells.map((c) => c.style.background)
+const still = matchMedia('(prefers-reduced-motion: reduce)'), KEYS = ['l', 't', 'w', 'h'], WHOLE = [0, 0, 100, 100]
 let box = WHOLE, live = null, raf = 0, back = 0
 
 const boxOf = (a) => { if (a.dataset.part === 'games') return WHOLE; const s = getComputedStyle(a); return KEYS.map((k) => +s.getPropertyValue('--' + k)) }
-const draw = (b) => { box = b; KEYS.forEach((k, i) => { stage.style.setProperty('--' + k, b[i].toFixed(3)); nums[k].textContent = Math.round(b[i]) + '%' }) }
+const draw = (b) => { box = b; KEYS.forEach((k, i) => { stage.style.setProperty('--' + k, b[i].toFixed(3)) }) }
 function move(to, ms) {
   cancelAnimationFrame(raf)
   if (still.matches || !ms) return draw(to)
@@ -251,8 +236,6 @@ function frame(a, ms = 260) {
   clearTimeout(back); clearTimeout(opening)
   if (a === live && a) return
   live?.removeAttribute('data-live'); live = a; a?.setAttribute('data-live', '')
-  const c = a?.dataset.c ? a.dataset.c.split(' ') : colours
-  cells.forEach((el, i) => { el.style.background = c[i] })
   move(a ? boxOf(a) : WHOLE, ms)
 }
 const release = () => { clearTimeout(back); back = setTimeout(() => { const f = focused(); frame(f, f ? 260 : 620) }, 380) }

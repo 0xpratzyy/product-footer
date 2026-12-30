@@ -41,7 +41,7 @@ A library of how games look, with the pictures taken apart.
 
 - **Passed over:** a before-and-after slider (the links would only sit on top of it), a game's layers pulled apart (room for about five of the eighteen links), and an inventory grid (any games site).
 - **The idea:** the home page puts lime corner marks around one part of a game picture and gives its left, top, width and height. The footer is one game screen drawn for it, and the links are the things in it: Characters is the wizard, Pricing is the shop, Game UI is the hearts and the map.
-- **What moves:** the marks. Point at a thing and they close around it, the numbers change to its real place in the picture, and everything outside goes back to line drawing.
+- **What moves:** the marks. Point at a thing and they close around it, and everything outside goes back to line drawing.
 - **Restraint:** the small print stays plain text under the picture. Not every link has to be in the scene.
 - **Phone:** the scene is laid out again as a tall one, not shrunk.
 
