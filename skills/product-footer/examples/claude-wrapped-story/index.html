@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Wrapped</title>
+<style>
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/newsreader-400-latin.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/newsreader-400-italic-latin.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/jetbrains-mono-400-latin.woff2") format("woff2")}
+
+/* ---------- stand-in for the end of the page ---------- */
+body{margin:0;background:#F5F1EA}
+.page{box-sizing:border-box;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 6vw;color:#1F1E1C;font:400 19px/1.5 "Newsreader",Georgia,serif}
+.page h2{margin:0;max-width:11em;font-size:clamp(36px,6vw,84px);font-weight:400;line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.page h2 em{color:#BF5F3F}
+.page p{margin:28px 0 0;max-width:34em}
+.page code{display:block;box-sizing:border-box;width:fit-content;max-width:100%;margin-top:28px;padding:16px 20px;border-radius:4px;background:#262624;color:#F5F1EA;font:400 14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+
+/* ---------- footer ---------- */
+.wrx{
+  --night:#191817; --ink:#262624; --black:#141413; --paper:#F5F1EA; --kraft:#E2C6A6; --clay:#D97757; --deep:#BF5F3F; --dark:#1F1E1C;
+  --out:cubic-bezier(.16,1,.3,1); --in:1.62cqi;
+  container-type:inline-size;display:block;box-sizing:border-box;margin:0;width:100%;
+  background:var(--night);color:var(--paper);
+  font-family:"Newsreader","Iowan Old Style",Charter,Georgia,serif;font-size:17px;font-weight:400;font-style:normal;line-height:1.4;letter-spacing:0;text-align:left;
+  -webkit-font-smoothing:antialiased;
+}
+.wrx *,.wrx *::before,.wrx *::after{box-sizing:border-box}
+.wrx a{color:inherit;text-decoration:none}
+.wrx :where(p,ul){margin:0;padding:0;list-style:none}
+
+/* seven columns, one per letter; everything in the footer hangs on them */
+.wrx-top,.wrx-deck{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wrx-top{align-items:center;padding:30px 0 28px}
+.wrx-mark{grid-column:1/4;margin-left:var(--in);justify-self:start;display:inline-flex;align-items:center;gap:12px;padding:6px 0;font-size:28px;line-height:1;letter-spacing:-.02em;transition:color .2s}
+.wrx-mark:hover{color:var(--clay)}
+.wrx-gift{width:28px;height:31px;fill:var(--paper);flex:none}
+.wrx-ribbon{fill:var(--clay)}
+.wrx-say{grid-column:4/8;padding:0 var(--in);color:rgba(245,241,234,.72);text-wrap:pretty}
+.wrx nav,.wrx-cards{display:contents}
+
+.wrx-card{container-type:inline-size;display:block;min-width:0}
+.wrx-card a{--fg:var(--paper);--bg:var(--ink);--hi:var(--clay);
+  position:relative;display:block;aspect-ratio:9/16;width:100%;max-height:440px;padding:26cqw 0 0 11.33cqw;
+  background:var(--bg);color:var(--fg);transition:background-color .55s ease,color .4s ease;-webkit-tap-highlight-color:transparent}
+.wrx-black a{--bg:var(--black)}
+.wrx-kraft a{--bg:var(--kraft);--fg:var(--dark);--hi:var(--deep)}
+/* only the visitor turns a card clay; the story passing through leaves its colour alone */
+.wrx-card a:hover,.wrx-card a:focus-visible{--bg:var(--clay);--fg:var(--dark);--hi:var(--paper)}
+.wrx-card a:focus-visible{outline:3px solid var(--paper);outline-offset:-3px}
+.wrx-card a:hover .wrx-label{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.wrx-card a:active .wrx-label{transform:translateY(1px)}
+
+/* the story's progress bar, one segment per card */
+.wrx-bar{position:absolute;left:4px;right:4px;top:10px;height:3px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--fg) 20%,transparent)}
+.wrx-bar i{position:absolute;inset:0;border-radius:inherit;background:var(--fg);transform:scaleX(0);transform-origin:left}
+
+.wrx-card[data-on] .wrx-bar i{background:var(--hi)}
+.wrx-card[data-on] a:hover .wrx-bar i,.wrx-card[data-on] a:focus-visible .wrx-bar i{background:var(--fg)}
+
+.wrx-art{display:block;width:77.34cqw;height:auto;overflow:visible}
+.wrx-days{fill:none;stroke:var(--fg);stroke-opacity:.055;stroke-width:78;stroke-dasharray:78 22;transition:stroke-opacity .5s ease}
+.wrx-card[data-open] .wrx-days{stroke-opacity:0}
+/* at rest the letter is one crisp path; its squares take over for as long as it is unwrapped */
+.wrx-letter{fill:var(--fg);transition:opacity 0s 1.15s}
+.wrx-bits{opacity:0;transition:opacity 0s 1.15s}
+.wrx-card[data-open] .wrx-letter{opacity:0;transition-delay:0s}
+.wrx-card[data-open] .wrx-bits{opacity:1;transition-delay:0s}
+.wrx-bits rect{fill:var(--fg);transition:transform var(--t,.8s) var(--out) calc(var(--d) * var(--k,1)),fill .4s ease}
+.wrx-card[data-open] .wrx-o{fill:var(--hi)}
+
+.wrx-label{display:block;margin-top:11cqw;padding-right:7cqw;text-wrap:balance;font-size:max(15px,11.4cqw);line-height:1.04;letter-spacing:-.015em}
+
+.wrx-fine{grid-area:2/1/3/6;padding:26px var(--in) 30px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12px;line-height:1.7;letter-spacing:-.02em;color:rgba(245,241,234,.62)}
+.wrx-fine a{display:inline-block;padding:3px 0;color:var(--paper);text-decoration:underline;text-decoration-color:rgba(245,241,234,.35);text-underline-offset:4px;transition:text-decoration-color .2s}
+.wrx-fine a:hover{text-decoration-color:currentColor}
+.wrx-fine a:focus-visible,.wrx-mark:focus-visible{outline:2px solid var(--clay);outline-offset:4px;border-radius:2px}
+.wrx-end{grid-area:2/6/3/8;padding:24px var(--in) 0;font-size:28px;line-height:1.2;letter-spacing:-.02em}
+.wrx-end em{font-style:italic}
+
+@media (max-width:640px){
+  .wrx{--in:2.83cqi;font-size:16px}
+  .wrx-top{display:block;padding:32px 0 26px}
+  .wrx-say{margin-top:14px;padding-right:20px}
+  .wrx-deck{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wrx-card a{padding-top:20cqw;aspect-ratio:9/16.6}
+  /* four and three to a row: swap the second row's tones, so it is a checkerboard and not stripes */
+  .wrx-card:nth-child(n+5) a:not(:hover,:focus-visible){--bg:var(--kraft);--fg:var(--dark);--hi:var(--deep)}
+  .wrx-card:nth-child(6) a:not(:hover,:focus-visible){--bg:var(--ink);--fg:var(--paper);--hi:var(--clay)}
+  .wrx-end{grid-area:auto;padding:18.5% 0 0 var(--in);font-size:6.1cqi;line-height:1.05}
+  .wrx-end em{display:block}
+  .wrx-fine{grid-area:3/1/4/-1}
+  .wrx-fine a{padding:12px 0}
+}
+@media (max-width:374px){
+  .wrx-card a{aspect-ratio:9/18.6}
+}
+@media (prefers-reduced-motion:reduce){
+  .wrx *,.wrx rect{transition:none!important}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <h2>That was everyone's 2026. <em>Now make yours.</em></h2>
+  <code>curl -fsSL https://claudewrapped.xyz/install.sh | sh</code>
+  <p>Then type /wrapped in Claude Code. Runs locally. Nothing leaves your machine.</p>
+</main>
+
+<footer class="wrx">
+  <div class="wrx-top">
+    <a class="wrx-mark" href="https://claudewrapped.xyz/"><svg class="wrx-gift" viewBox="0 0 62 69" aria-hidden="true"><path d="M0 21h6v6h-6zM7 21h6v6h-6zM14 21h6v6h-6zM21 21h6v6h-6zM35 21h6v6h-6zM42 21h6v6h-6zM49 21h6v6h-6zM56 21h6v6h-6zM7 35h6v6h-6zM14 35h6v6h-6zM21 35h6v6h-6zM35 35h6v6h-6zM42 35h6v6h-6zM49 35h6v6h-6zM7 42h6v6h-6zM14 42h6v6h-6zM21 42h6v6h-6zM35 42h6v6h-6zM42 42h6v6h-6zM49 42h6v6h-6zM7 49h6v6h-6zM14 49h6v6h-6zM21 49h6v6h-6zM35 49h6v6h-6zM42 49h6v6h-6zM49 49h6v6h-6zM7 56h6v6h-6zM14 56h6v6h-6zM21 56h6v6h-6zM35 56h6v6h-6zM42 56h6v6h-6zM49 56h6v6h-6zM7 63h6v6h-6zM14 63h6v6h-6zM21 63h6v6h-6zM35 63h6v6h-6zM42 63h6v6h-6zM49 63h6v6h-6z"/><path class="wrx-ribbon" d="M7 0h6v6h-6zM14 0h6v6h-6zM42 0h6v6h-6zM49 0h6v6h-6zM0 7h6v6h-6zM21 7h6v6h-6zM28 7h6v6h-6zM35 7h6v6h-6zM56 7h6v6h-6zM7 14h6v6h-6zM14 14h6v6h-6zM28 14h6v6h-6zM42 14h6v6h-6zM49 14h6v6h-6zM28 21h6v6h-6zM28 35h6v6h-6zM28 42h6v6h-6zM28 49h6v6h-6zM28 56h6v6h-6zM28 63h6v6h-6z"/></svg>Claude Wrapped</a>
+    <p class="wrx-say">Your year with Claude, as a tap-through story: streaks, top projects and your Claude personality.</p>
+  </div>
+  <div class="wrx-deck">
+    <nav aria-label="Footer"><ul class="wrx-cards" role="list">
+      <li class="wrx-card wrx-ink"><a href="https://claudewrapped.xyz/">
+        <span class="wrx-bar" aria-hidden="true"><i></i></span>
+        <svg class="wrx-art" viewBox="0 0 478 678" aria-hidden="true"><path class="wrx-days" d="M0 39h478M0 139h478M0 239h478M0 339h478M0 439h478M0 539h478M0 639h478"/><path class="wrx-letter" d="M0 0h78v78h-78zM400 0h78v78h-78zM0 100h78v78h-78zM400 100h78v78h-78zM0 200h78v78h-78zM400 200h78v78h-78zM0 300h78v78h-78zM200 300h78v78h-78zM400 300h78v78h-78zM0 400h78v78h-78zM200 400h78v78h-78zM400 400h78v78h-78zM0 500h78v78h-78zM200 500h78v78h-78zM400 500h78v78h-78zM100 600h78v78h-78zM300 600h78v78h-78z"/></svg>
+        <span class="wrx-label">Make yours</span>
+      </a></li>
+      <li class="wrx-card wrx-kraft"><a href="https://claudewrapped.xyz/demo">
+        <span class="wrx-bar" aria-hidden="true"><i></i></span>
+        <svg class="wrx-art" viewBox="0 0 478 678" aria-hidden="true"><path class="wrx-days" d="M0 39h478M0 139h478M0 239h478M0 339h478M0 439h478M0 539h478M0 639h478"/><path class="wrx-letter" d="M0 0h78v78h-78zM100 0h78v78h-78zM200 0h78v78h-78zM300 0h78v78h-78zM0 100h78v78h-78zM400 100h78v78h-78zM0 200h78v78h-78zM400 200h78v78h-78zM0 300h78v78h-78zM100 300h78v78h-78zM200 300h78v78h-78zM300 300h78v78h-78zM0 400h78v78h-78zM200 400h78v78h-78zM0 500h78v78h-78zM300 500h78v78h-78zM0 600h78v78h-78zM400 600h78v78h-78z"/></svg>
+        <span class="wrx-label">Demo story</span>
+      </a></li>
+      <li class="wrx-card wrx-black"><a href="https://claudewrapped.xyz/demo-claudeai">
+        <span class="wrx-bar" aria-hidden="true"><i></i></span>
+        <svg class="wrx-art" viewBox="0 0 478 678" aria-hidden="true"><path class="wrx-days" d="M0 39h478M0 139h478M0 239h478M0 339h478M0 439h478M0 539h478M0 639h478"/><path class="wrx-letter" d="M100 0h78v78h-78zM200 0h78v78h-78zM300 0h78v78h-78zM0 100h78v78h-78zM400 100h78v78h-78zM0 200h78v78h-78zM400 200h78v78h-78zM0 300h78v78h-78zM100 300h78v78h-78zM200 300h78v78h-78zM300 300h78v78h-78zM400 300h78v78h-78zM0 400h78v78h-78zM400 400h78v78h-78zM0 500h78v78h-78zM400 500h78v78h-78zM0 600h78v78h-78zM400 600h78v78h-78z"/></svg>
+        <span class="wrx-label">claude.ai demo</span>
+      </a></li>
+      <li class="wrx-card wrx-kraft"><a href="https://github.com/0xpratzyy/claude-wrapped#how-the-numbers-are-worked-out">
+        <span class="wrx-bar" aria-hidden="true"><i></i></span>
+        <svg class="wrx-art" viewBox="0 0 478 678" aria-hidden="true"><path class="wrx-days" d="M0 39h478M0 139h478M0 239h478M0 339h478M0 439h478M0 539h478M0 639h478"/><path class="wrx-letter" d="M0 0h78v78h-78zM100 0h78v78h-78zM200 0h78v78h-78zM300 0h78v78h-78zM0 100h78v78h-78zM400 100h78v78h-78zM0 200h78v78h-78zM400 200h78v78h-78zM0 300h78v78h-78zM100 300h78v78h-78zM200 300h78v78h-78zM300 300h78v78h-78zM0 400h78v78h-78zM0 500h78v78h-78zM0 600h78v78h-78z"/></svg>
+        <span class="wrx-label">How it counts</span>
+      </a></li>
+      <li class="wrx-card wrx-black"><a href="https://github.com/0xpratzyy/claude-wrapped#privacy">
+        <span class="wrx-bar" aria-hidden="true"><i></i></span>
+        <svg class="wrx-art" viewBox="0 0 478 678" aria-hidden="true"><path class="wrx-days" d="M0 39h478M0 139h478M0 239h478M0 339h478M0 439h478M0 539h478M0 639h478"/><path class="wrx-letter" d="M0 0h78v78h-78zM100 0h78v78h-78zM200 0h78v78h-78zM300 0h78v78h-78zM0 100h78v78h-78zM400 100h78v78h-78zM0 200h78v78h-78zM400 200h78v78h-78zM0 300h78v78h-78zM100 300h78v78h-78zM200 300h78v78h-78zM300 300h78v78h-78zM0 400h78v78h-78zM0 500h78v78h-78zM0 600h78v78h-78z"/></svg>
+        <span class="wrx-label">Privacy</span>
+      </a></li>
+      <li class="wrx-card wrx-kraft"><a href="https://github.com/0xpratzyy/claude-wrapped">
+        <span class="wrx-bar" aria-hidden="true"><i></i></span>
+        <svg class="wrx-art" viewBox="0 0 478 678" aria-hidden="true"><path class="wrx-days" d="M0 39h478M0 139h478M0 239h478M0 339h478M0 439h478M0 539h478M0 639h478"/><path class="wrx-letter" d="M0 0h78v78h-78zM100 0h78v78h-78zM200 0h78v78h-78zM300 0h78v78h-78zM400 0h78v78h-78zM0 100h78v78h-78zM0 200h78v78h-78zM0 300h78v78h-78zM100 300h78v78h-78zM200 300h78v78h-78zM300 300h78v78h-78zM0 400h78v78h-78zM0 500h78v78h-78zM0 600h78v78h-78zM100 600h78v78h-78zM200 600h78v78h-78zM300 600h78v78h-78zM400 600h78v78h-78z"/></svg>
+        <span class="wrx-label">GitHub</span>
+      </a></li>
+      <li class="wrx-card wrx-ink"><a href="https://github.com/0xpratzyy/claude-wrapped/issues">
+        <span class="wrx-bar" aria-hidden="true"><i></i></span>
+        <svg class="wrx-art" viewBox="0 0 478 678" aria-hidden="true"><path class="wrx-days" d="M0 39h478M0 139h478M0 239h478M0 339h478M0 439h478M0 539h478M0 639h478"/><path class="wrx-letter" d="M0 0h78v78h-78zM100 0h78v78h-78zM200 0h78v78h-78zM300 0h78v78h-78zM0 100h78v78h-78zM400 100h78v78h-78zM0 200h78v78h-78zM400 200h78v78h-78zM0 300h78v78h-78zM400 300h78v78h-78zM0 400h78v78h-78zM400 400h78v78h-78zM0 500h78v78h-78zM400 500h78v78h-78zM0 600h78v78h-78zM100 600h78v78h-78zM200 600h78v78h-78zM300 600h78v78h-78z"/></svg>
+        <span class="wrx-label">Report a bug</span>
+      </a></li>
+    </ul></nav>
+    <p class="wrx-end">Year <em>wrapped.</em></p>
+    <p class="wrx-fine">Fan-made. Not affiliated with or endorsed by Anthropic.<br>© 2026 0xpratzyy. <a href="https://github.com/0xpratzyy/claude-wrapped/blob/main/LICENSE">MIT license</a>. <a href="https://claudewrapped.xyz/install.sh">Read the installer</a>.</p>
+  </div>
+</footer>
+
+<script type="module">
+// Seven letters, seven links. Each letter of WRAPPED is a card of the story; when the story
+// reaches it (or you do), the letter comes apart and its squares rebuild as that card's picture.
+const root = document.querySelector('.wrx')
+
+// Two frames each, in the letters' own squares. # takes the card's ink, o its paper.
+const PICTURES = [
+  [`.........
+.oo...oo.
+o..ooo..o
+.oo.o.oo.
+####o####
+.........
+.###o###.
+.###o###.
+.###o###.
+.###o###.
+.###o###.`, `.oo...oo.
+o..ooo..o
+.oo.o.oo.
+####o####
+..o...o..
+....o....
+.###.###.
+.###o###.
+.###o###.
+.###o###.
+.###o###.`],
+  [`##########
+#oo#..#..#
+##########
+##########
+##..##..##
+#........#
+#........#
+#........#
+##......##
+###....###
+####..####
+##########
+##########
+##########`, `##########
+#oo#oo#..#
+##########
+##########
+#######..#
+#######..#
+#######..#
+####..#..#
+####..#..#
+#..#..#..#
+#..#..#..#
+#..#..#..#
+##########
+##########`],
+  [`..##..##...
+.##..##....
+.####.####.
+.####.####.
+.####.####.
+...........
+...........
+..oooo.oooo
+..oooo.oooo
+..oooo.oooo
+....oo..oo.
+...oo..oo..`, `.##..##....
+##..##.....
+####.####..
+####.####..
+####.####..
+...........
+...........
+.oooo.oooo.
+.oooo.oooo.
+.oooo.oooo.
+...oo..oo..
+..oo..oo...`],
+  [`...#####...
+..#.....#..
+.#...o...#.
+#....o....#
+#....o....#
+#....ooo..#
+#.........#
+#.........#
+.#.......#.
+..#.....#..
+...#####...`, `...#####...
+..#.....#..
+.#...o...#.
+#....o....#
+#....o....#
+#....o....#
+#.....o...#
+#......o..#
+.#.......#.
+..#.....#..
+...#####...`],
+  [`.#########.
+#.ooo.....#
+#.ooo.....#
+#.ooo.....#
+.#########.
+...........
+.#########.
+#.ooo.....#
+#.ooo.....#
+#.ooo.....#
+.#########.`, `.#########.
+#.....ooo.#
+#.....ooo.#
+#.....ooo.#
+.#########.
+...........
+.#########.
+#.....ooo.#
+#.....ooo.#
+#.....ooo.#
+.#########.`],
+  [`.....#.....
+.....#.....
+....###....
+....###....
+###########
+.#########.
+..#######..
+..#######..
+.####.####.
+.###...###.
+##.......##`, `o..........
+.....#...o.
+.....#.....
+....###....
+.#########.
+..#######..
+...#####...
+..#######..
+..##...##..
+.#.......#.
+o.........o`],
+  [`..#.....#..
+...#...#...
+...ooooo...
+#..#ooo#..#
+.####o####.
+...##o##...
+#####o#####
+...##o##...
+.####o####.
+#..##o##..#
+....###....`, `.#.......#.
+...#...#...
+...ooooo...
+...#ooo#...
+#####o#####
+...##o##...
+.####o####.
+#..##o##..#
+.####o####.
+#..##o##..#
+....###....`],
+]
+
+const SVG = 'http://www.w3.org/2000/svg'
+const still = matchMedia('(prefers-reduced-motion: reduce)')
+const pixels = (art) => art.split('\n').flatMap((row, y) => [...row].map((c, x) => ({ x, y, o: c === 'o', c }))).filter((p) => p.c !== '.')
+const far = (a, b) => (a.px - b.px) ** 2 + (a.py - b.py) ** 2 + (!a.o === !b.o ? 0 : 900)
+
+// Give every square in `from` one place in `to`, nearest pairs first, so a square travels as little as it can.
+function pair(from, to) {
+  const seats = from.map((_, i) => to[i % to.length])
+  const all = from.flatMap((f, i) => seats.map((s, j) => [far(f, s), i, j])).sort((a, b) => a[0] - b[0])
+  const out = [], taken = new Set()
+  for (const [, i, j] of all) if (!out[i] && !taken.has(j)) { out[i] = seats[j]; taken.add(j) }
+  return out
+}
+
+const cards = [...root.querySelectorAll('.wrx-card')].map((el, i) => {
+  const art = el.querySelector('.wrx-art'), letter = el.querySelector('.wrx-letter')
+  // each square of the letter is four smaller ones, overlapping a hair so no seam shows
+  const home = [...letter.getAttribute('d').matchAll(/M(\d+) (\d+)/g)]
+    .flatMap(([, x, y]) => [[0, 0], [37, 0], [0, 37], [37, 37]].map(([a, b]) => ({ px: +x + a, py: +y + b })))
+  const wide = PICTURES[i][0].indexOf('\n'), tall = PICTURES[i][0].split('\n').length
+  const step = Math.min(484 / wide, 684 / tall)             // every picture fills the letter's box
+  const [a, b] = PICTURES[i].map((s) => pixels(s).map((p) => ({ px: p.x * step, py: 339 + (p.y - tall / 2) * step, o: p.o })))
+  const n = Math.max(home.length, a.length, b.length)
+  const start = Array.from({ length: n }, (_, k) => home[k % home.length])
+  const first = pair(start, a)
+  const second = pair(first, b)
+  const bits = document.createElementNS(SVG, 'g')
+  bits.setAttribute('class', 'wrx-bits')
+  art.append(bits)
+  const squares = start.map((p, k) => {
+    const r = document.createElementNS(SVG, 'rect')
+    r.setAttribute('width', 41); r.setAttribute('height', 41)
+    r.style.setProperty('--d', `${Math.round(first[k].py * 0.28 + (k % 5) * 22)}ms`)
+    bits.append(r)
+    return { r, at: [p, first[k], second[k]] }
+  })
+  const card = { el, art, squares, grow: (step * 0.86) / 41, fill: el.querySelector('.wrx-bar i') }
+  pose(card, 0)
+  return card
+})
+
+// 0 is the letter, 1 and 2 are the picture's two frames
+function pose(card, f) {
+  if (card.f === f) return
+  const small = card.f > 0 && f > 0
+  card.art.style.setProperty('--t', small ? '.34s' : '.8s')
+  card.art.style.setProperty('--k', small ? 0 : 1)
+  card.f = f
+  card.el.toggleAttribute('data-open', f > 0)
+  for (const { r, at } of card.squares) {
+    r.style.transform = `translate(${at[f].px.toFixed(1)}px,${at[f].py.toFixed(1)}px)${f ? ` scale(${card.grow.toFixed(3)})` : ''}`
+    r.classList.toggle('wrx-o', f > 0 && !!at[f].o)
+  }
+}
+
+const SECONDS = 7, BEAT = 1.1, SHUT = 4.6                   // the letter is back for the last stretch, so the word reads again
+const story = { i: -1, t: 0, on: 0, held: false, seen: false, raf: 0, last: 0 }
+
+function turn(i) {
+  if (i === story.i && cards[i]?.f) return                 // already open
+  if (cards[story.i]) { cards[story.i].el.removeAttribute('data-on'); pose(cards[story.i], 0) }
+  story.i = i; story.t = 0; story.on = 0
+  if (cards[i]) { cards[i].el.setAttribute('data-on', ''); pose(cards[i], 1) }
+  bars()
+}
+function bars() {
+  cards.forEach((c, k) => {
+    const v = k < story.i ? 1 : k > story.i ? 0 : Math.min(1, story.t / SECONDS)
+    if (c.v !== v) c.fill.style.transform = `scaleX(${c.v = v})`
+  })
+}
+function tick(now) {
+  const dt = Math.min(0.1, (now - story.last) / 1000)
+  story.last = now
+  story.on += dt
+  if (!story.held) story.t += dt                          // holding a card pauses the story, as it does in the product
+  const card = cards[story.i]
+  if (card) {
+    if (!story.held && story.t > SHUT) pose(card, 0)
+    else if (story.on > 1.5) pose(card, 1 + (Math.floor((story.on - 1.5) / BEAT) % 2 ? 0 : 1))
+    if (story.t >= SECONDS) turn(story.i + 1)
+    else bars()
+  } else if (story.t > (story.i < 0 ? 2 : 5)) {          // the whole word, before the first card and after the last
+    if (story.i > 0) story.i = -1
+    turn(0)
+  }
+  story.raf = requestAnimationFrame(tick)
+}
+function run() {
+  cancelAnimationFrame(story.raf); story.raf = 0
+  if (!story.seen || still.matches) return
+  story.last = performance.now()
+  story.raf = requestAnimationFrame(tick)
+}
+const hold = (i) => { story.held = true; turn(i) }
+const release = () => { story.held = false; if (still.matches) turn(-1) }
+const deck = root.querySelector('.wrx-cards')
+
+cards.forEach((c, i) => {
+  c.el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') hold(i) })
+  c.el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') turn(i) })
+  c.el.addEventListener('focusin', () => hold(i))
+  c.el.addEventListener('focusout', (e) => { if (!deck.contains(e.relatedTarget)) release() })
+  c.el.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') release() })
+})
+
+still.addEventListener('change', () => { if (still.matches) turn(-1); run() })
+new IntersectionObserver(([e]) => { story.seen = e.isIntersecting; run() }, { threshold: 0.15 }).observe(root)
+</script>
+</body>
+</html>

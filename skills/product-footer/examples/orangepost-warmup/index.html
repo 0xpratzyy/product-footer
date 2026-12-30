@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orangepost</title>
+<style>
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:GeistMono;src:url(fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#191814;--paper:#faf8f1;--orange:#ff601f;--line:#d6d3c9;--dim:#5d5a51;
+  --mono:GeistMono,monospace;--ease:cubic-bezier(.2,.8,.3,1);
+  --dot:rgba(86,61,27,.077);
+  --stock:radial-gradient(circle,var(--dot) .75px,transparent .95px) 0 0 / 16px 16px;
+  font:16px/1.5 Geist,Arial,sans-serif;letter-spacing:-.025em;
+  background:var(--stock),var(--paper);color:var(--ink);scroll-behavior:smooth;
+}
+*{box-sizing:border-box}
+body,p,h2,pre{margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #a5390a;outline-offset:4px}
+.wrap{width:min(89%,1232px);margin:auto}
+
+/* End of the page */
+.block{padding:clamp(68px,8vw,128px) 0}
+.heading,#deploy>.wrap{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.heading{align-items:end;margin-bottom:48px}
+h2{font-size:clamp(52px,6vw,86px);font-weight:770;letter-spacing:-.042em;line-height:.98}
+.heading p,#deploy p{max-width:28em;font-size:clamp(18px,1.5vw,21px);letter-spacing:-.024em}
+.heading p{color:var(--dim)}
+table{border-collapse:collapse;width:100%;text-align:right}
+tr{border-bottom:1px solid var(--line)}
+th,td{padding:12px 0}
+th:first-child{text-align:left}
+td,pre{font-family:var(--mono);letter-spacing:-.035em}
+#deploy{--dot:#6f1e0025;background:var(--stock),var(--orange)}
+.terminal{margin:28px 0;padding:16px 20px;border:1px dashed #732400;border-radius:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:clamp(14px,1.2vw,17px)}
+.button{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:12px;font-weight:640;background:var(--ink);color:var(--paper)}
+@media(max-width:820px){.heading,#deploy>.wrap{grid-template-columns:100%;gap:28px}h2 br{display:none}}
+@media(max-width:680px){.wrap{width:90%}h2{font-size:clamp(42px,10vw,54px);text-wrap:balance}table{font-size:13px}}
+
+/* Footer: the warmup chart. Each link is a day, standing on that day's cap. */
+.wu{
+  --dot:#fff8d70d;--dim:#aaa79d;--cap:#8d897c;
+  color:var(--paper);background:var(--stock),#191814;
+  padding:clamp(52px,5.4vw,78px) 0 30px;
+}
+.wu :focus-visible{outline-color:#ff8956;outline-offset:3px;border-radius:4px}
+.wu li a:focus-visible{outline-width:2px;outline-offset:-1px}
+.wu-chart{display:grid}
+.wu-chart>*{grid-area:1/1}
+.wu-intro{position:relative;z-index:1;place-self:start;max-width:470px;padding-bottom:40px}
+.wu-brand{display:inline-flex;align-items:center;gap:.16em;font-size:clamp(38px,4.5vw,60px);line-height:1;font-weight:760;letter-spacing:-.055em}
+.wu-brand:hover{color:#ffce9e}
+.wu-brand svg{width:1.16em;height:.87em}
+.wu-intro p{color:var(--dim);font-size:17px;line-height:1.45;margin-top:18px;max-width:25em;text-wrap:pretty}
+.wu-intro strong{color:var(--paper);font-weight:530}
+.wu nav{align-self:end;pointer-events:none;padding-top:100px}
+.wu ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);align-items:end}
+.wu li{pointer-events:auto;min-width:0}
+.wu li a{display:grid;padding-top:10px}
+.wu-label{font-size:17px;font-weight:600;line-height:1.3;white-space:nowrap;padding-left:9px;text-decoration:underline transparent 1.5px;text-underline-offset:4px;transition:text-decoration-color .15s}
+.wu a:is(:hover,:focus-visible) .wu-label{text-decoration-color:var(--orange)}
+.wu-count,.wu-day{font:450 12px/1.4 var(--mono);letter-spacing:-.02em;color:var(--dim);white-space:nowrap;padding-left:9px}
+.wu-count{padding-bottom:9px}
+.wu-count b{font-weight:inherit}
+.wu-day{padding-top:9px;border-top:1px solid #ffffff2b}
+.wu [data-day=today] :is(.wu-count,.wu-day){color:var(--paper)}
+.wu-step{display:block;position:relative;border-top:1px solid var(--cap);padding:6px 9px 5px}
+.wu-step:before{content:"";position:absolute;left:0;top:0;height:calc((100% - 11px)*var(--jy));border-left:1px solid var(--cap)}
+.wu [data-day=next] .wu-step,.wu [data-day=next] .wu-step:before{border-style:dashed;border-color:#ffffff4d}
+.wu [data-day=next] .wu-step{border-width:1px 0 0}
+.wu [data-day=next] .wu-step:before{border-width:0 0 0 1px}
+.wu li:first-child .wu-step:before{display:none}
+.wu-step svg{display:block;width:100%;height:auto}
+.wu-step .wu-wide,.wu-key .wu-25{display:none}
+.wu-end{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-top:44px;font-size:14px;color:var(--dim)}
+.wu-end a{display:inline-block;padding:3px 0;color:var(--paper);text-decoration:underline #ffffff4d 1px;text-underline-offset:3px}
+.wu-end a:hover{text-decoration-color:var(--orange)}
+.wu-key{white-space:nowrap}
+.wu-key svg{display:inline-block;width:20px;height:14.5px;vertical-align:-2px}
+.wu-defs{position:absolute;width:0;height:0}
+
+@media(max-width:1240px){.wu-label{font-size:15px;padding-left:6px}.wu-count,.wu-day{padding-left:6px}.wu-step{padding-inline:6px}}
+/* On its side: days run down the page and the cap steps out to the right. */
+@media(max-width:1000px){
+  .wu-chart{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px}
+  .wu-chart>*{grid-area:auto}
+  .wu-intro{padding:0}
+  .wu nav{padding:0;align-self:start}
+  .wu ol{display:block}
+  .wu li a{grid-template:"label step" auto "count step" auto / 128px minmax(0,1fr);align-content:stretch;padding:0;column-gap:0}
+  .wu-label{grid-area:label;align-self:end;padding:0}
+  .wu-count{grid-area:count;padding:0 0 0 26px}
+  .wu-day{grid-area:count;padding:0;border:0;justify-self:start}
+  .wu-step{grid-area:step;justify-self:start;display:flex;align-items:center;width:calc(var(--cols)/19*100%);padding:7px 4px 7px 5px;border-width:0 1px 0 0;border-right:1px solid var(--cap)}
+  .wu-step:before{left:auto;right:0;height:auto;width:calc(100%*var(--jx) + 1px);border-left:0;border-top:1px solid var(--cap)}
+  .wu [data-day=next] .wu-step{border-width:0 1px 0 0}
+  .wu [data-day=next] .wu-step:before{border-width:1px 0 0}
+  .wu-step .wu-tall,.wu-key .wu-10{display:none}
+  .wu-step .wu-wide{display:block}
+  .wu-key .wu-25{display:inline}
+}
+@media(max-width:680px){
+  .wu-chart{grid-template-columns:minmax(0,1fr);gap:34px}
+  .wu-intro p{font-size:16px;margin-top:14px}
+  .wu li a{min-height:46px}
+  .wu-end{margin-top:22px;font-size:13px;gap:0 12px}
+  .wu-end a{padding:11px 0}
+  .wu-brand{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<main>
+  <section class="wrap block">
+    <div class="heading">
+      <h2>What does <br>it cost?</h2>
+      <p>Orangepost is free under the MIT license. You pay Cloudflare for infrastructure. Optional OpenAI API usage is billed separately.</p>
+    </div>
+    <table>
+      <thead><tr><th>Emails / month</th><th>Orangepost</th><th>Resend</th><th>SES</th></tr></thead>
+      <tbody>
+        <tr><th>10,000</th><td>$7.45</td><td>$20</td><td>$1</td></tr>
+        <tr><th>50,000</th><td>$21.45</td><td>$20</td><td>$5</td></tr>
+        <tr><th>100,000</th><td>$38.95</td><td>$90</td><td>$10</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="deploy">
+    <div class="wrap block">
+      <h2>Set up your <br>post office.</h2>
+      <div>
+        <p>Start with a domain on Cloudflare DNS and a Workers Paid account. The setup script connects your domain, creates the database and queues, then deploys your Worker.</p>
+        <div class="terminal"><pre>git clone https://github.com/0xpratzyy/orangepost
+cd orangepost
+npm install
+npm run setup</pre></div>
+        <a class="button" href="https://deploy.workers.cloudflare.com/?url=https://github.com/0xpratzyy/orangepost">Deploy to Cloudflare</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wu">
+  <svg class="wu-defs" aria-hidden="true">
+    <pattern id="wu-due" width="18" height="13" patternUnits="userSpaceOnUse"><path d="M4.1 2h10.3a1.3 1.3 0 0 1 1.25 1.6l-1.35 6A1.8 1.8 0 0 1 12.55 11H2.3a1.3 1.3 0 0 1-1.25-1.6l1.35-6A1.8 1.8 0 0 1 4.1 2Z" fill="none" stroke="#747063" stroke-width=".9"/><path d="m3.9 4.4 3.7 2.9q.8.6 1.7 0l4.8-2.9" fill="none" stroke="#747063" stroke-width=".9" stroke-linecap="round"/></pattern>
+    <pattern id="wu-out" width="18" height="13" patternUnits="userSpaceOnUse"><path d="M4.1 2h10.3a1.3 1.3 0 0 1 1.25 1.6l-1.35 6A1.8 1.8 0 0 1 12.55 11H2.3a1.3 1.3 0 0 1-1.25-1.6l1.35-6A1.8 1.8 0 0 1 4.1 2Z" fill="#ff601f"/><path d="m3.9 4.4 3.7 2.9q.8.6 1.7 0l4.8-2.9" fill="none" stroke="#191814" stroke-width="1.15" stroke-linecap="round"/></pattern>
+  </svg>
+  <div class="wrap">
+    <div class="wu-chart">
+      <div class="wu-intro">
+        <a class="wu-brand" href="#top"><svg aria-hidden="true" viewBox="0 0 48 36"><g transform="skewX(-12) translate(7 1)"><rect width="39" height="32" y="1" rx="8" fill="#ff5a18"/><path d="M4 10 17 20Q19.5 22 22 20L35 10" stroke="#191711" stroke-width="3.1" fill="none" stroke-linecap="round"/><path d="M15.5 9.5v2.2m8-2.2v2.2" stroke="#191711" stroke-width="3.5" stroke-linecap="round"/></g></svg>Orangepost</a>
+        <p><strong>Email on your own Cloudflare account.</strong> A new domain starts at 300 a day and grows 1.25× after every healthy day. <span class="wu-key" aria-hidden="true">Each <svg viewBox="0 0 18 13"><path d="M4.1 2h10.3a1.3 1.3 0 0 1 1.25 1.6l-1.35 6A1.8 1.8 0 0 1 12.55 11H2.3a1.3 1.3 0 0 1-1.25-1.6l1.35-6A1.8 1.8 0 0 1 4.1 2Z" fill="#ff601f"/><path d="m3.9 4.4 3.7 2.9q.8.6 1.7 0l4.8-2.9" fill="none" stroke="#191814" stroke-width="1.15" stroke-linecap="round"/></svg> is <span class="wu-10">10</span><span class="wu-25">25</span> emails.</span></p>
+      </div>
+      <nav aria-label="Footer">
+        <ol role="list">
+          <li data-day="done" data-cap="300"><a href="https://orangepost.xyz/#deploy">
+            <span class="wu-label">Quick start</span>
+            <span class="wu-count" aria-hidden="true"><b></b>300</span>
+            <span class="wu-step" style="--jy:1.0000;--jx:1.0000;--cols:4" aria-hidden="true">
+              <svg class="wu-tall" viewBox="0 -52 144 52"><path d="M0 0V-52H108V-39H144V0Z" fill="url(#wu-due)"/><path class="wu-sent" d="M0 0V-52H108V-39H144V0Z" fill="url(#wu-out)"/></svg>
+              <svg class="wu-wide" viewBox="0 0 72 39"><path d="M0 0H72V39H0Z" fill="url(#wu-due)"/><path class="wu-sent" d="M0 0H72V39H0Z" fill="url(#wu-out)"/></svg>
+            </span>
+            <span class="wu-day" aria-hidden="true">D1</span>
+          </a></li>
+          <li data-day="done" data-cap="375"><a href="https://orangepost.xyz/#sdk">
+            <span class="wu-label">API demo</span>
+            <span class="wu-count" aria-hidden="true"><b></b>375</span>
+            <span class="wu-step" style="--jy:0.2000;--jx:0.2000;--cols:5" aria-hidden="true">
+              <svg class="wu-tall" viewBox="0 -65 144 65"><path d="M0 0V-65H108V-52H144V0Z" fill="url(#wu-due)"/><path class="wu-sent" d="M0 0V-65H108V-52H144V0Z" fill="url(#wu-out)"/></svg>
+              <svg class="wu-wide" viewBox="0 0 90 39"><path d="M0 0H90V39H0Z" fill="url(#wu-due)"/><path class="wu-sent" d="M0 0H90V39H0Z" fill="url(#wu-out)"/></svg>
+            </span>
+            <span class="wu-day" aria-hidden="true">D2</span>
+          </a></li>
+          <li data-day="done" data-cap="469"><a href="https://orangepost.xyz/#features">
+            <span class="wu-label">Dashboard</span>
+            <span class="wu-count" aria-hidden="true"><b></b>469</span>
+            <span class="wu-step" style="--jy:0.1667;--jx:0.2857;--cols:7" aria-hidden="true">
+              <svg class="wu-tall" viewBox="0 -78 144 78"><path d="M0 0V-78H126V-65H144V0Z" fill="url(#wu-due)"/><path class="wu-sent" d="M0 0V-78H126V-65H144V0Z" fill="url(#wu-out)"/></svg>
+              <svg class="wu-wide" viewBox="0 0 126 39"><path d="M0 0H126V13H108V39H0Z" fill="url(#wu-due)"/><path class="wu-sent" d="M0 0H126V13H108V39H0Z" fill="url(#wu-out)"/></svg>
+            </span>
+            <span class="wu-day" aria-hidden="true">D3</span>
+          </a></li>
+          <li data-day="done" data-cap="586"><a href="https://orangepost.xyz/?view=automations#features">
+            <span class="wu-label">Automations</span>
+            <span class="wu-count" aria-hidden="true"><b></b>586</span>
+            <span class="wu-step" style="--jy:0.2500;--jx:0.1250;--cols:8" aria-hidden="true">
+              <svg class="wu-tall" viewBox="0 -104 144 104"><path d="M0 0V-104H54V-91H144V0Z" fill="url(#wu-due)"/><path class="wu-sent" d="M0 0V-104H54V-91H144V0Z" fill="url(#wu-out)"/></svg>
+              <svg class="wu-wide" viewBox="0 0 144 39"><path d="M0 0H144V26H126V39H0Z" fill="url(#wu-due)"/><path class="wu-sent" d="M0 0H144V26H126V39H0Z" fill="url(#wu-out)"/></svg>
+            </span>
+            <span class="wu-day" aria-hidden="true">D4</span>
+          </a></li>
+          <li data-day="today" data-cap="733"><a href="https://orangepost.xyz/#pricing">
+            <span class="wu-label">Pricing</span>
+            <span class="wu-count" aria-hidden="true"><b>340 / </b>733</span>
+            <span class="wu-step" style="--jy:0.2000;--jx:0.2000;--cols:10" aria-hidden="true">
+              <svg class="wu-tall" viewBox="0 -130 144 130"><path d="M0 0V-130H18V-117H144V0Z" fill="url(#wu-due)"/><path class="wu-sent" d="M0 0V-65H36V-52H144V0Z" fill="url(#wu-out)"/></svg>
+              <svg class="wu-wide" viewBox="0 0 180 39"><path d="M0 0H180V26H162V39H0Z" fill="url(#wu-due)"/><path class="wu-sent" d="M0 0H90V13H72V39H0Z" fill="url(#wu-out)"/></svg>
+            </span>
+            <span class="wu-day" aria-hidden="true">D5</span>
+          </a></li>
+          <li data-day="next" data-cap="916"><a href="https://orangepost.xyz/?view=assistant#features">
+            <span class="wu-label">ChatGPT</span>
+            <span class="wu-count" aria-hidden="true"><b></b>916</span>
+            <span class="wu-step" style="--jy:0.1667;--jx:0.2308;--cols:13" aria-hidden="true">
+              <svg class="wu-tall" viewBox="0 -156 144 156"><path d="M0 0V-156H72V-143H144V0Z" fill="url(#wu-due)"/><path class="wu-sent" d="" fill="url(#wu-out)"/></svg>
+              <svg class="wu-wide" viewBox="0 0 234 39"><path d="M0 0H234V13H216V39H0Z" fill="url(#wu-due)"/><path class="wu-sent" d="" fill="url(#wu-out)"/></svg>
+            </span>
+            <span class="wu-day" aria-hidden="true">D6</span>
+          </a></li>
+          <li data-day="next" data-cap="1145"><a href="https://github.com/0xpratzyy/orangepost#readme">
+            <span class="wu-label">Documentation</span>
+            <span class="wu-count" aria-hidden="true"><b></b>1,145</span>
+            <span class="wu-step" style="--jy:0.2000;--jx:0.1875;--cols:16" aria-hidden="true">
+              <svg class="wu-tall" viewBox="0 -195 144 195"><path d="M0 0V-195H54V-182H144V0Z" fill="url(#wu-due)"/><path class="wu-sent" d="" fill="url(#wu-out)"/></svg>
+              <svg class="wu-wide" viewBox="0 0 288 39"><path d="M0 0H288V13H270V39H0Z" fill="url(#wu-due)"/><path class="wu-sent" d="" fill="url(#wu-out)"/></svg>
+            </span>
+            <span class="wu-day" aria-hidden="true">D7</span>
+          </a></li>
+          <li data-day="next" data-cap="1431"><a href="https://github.com/0xpratzyy/orangepost">
+            <span class="wu-label">GitHub</span>
+            <span class="wu-count" aria-hidden="true"><b></b>1,431</span>
+            <span class="wu-step" style="--jy:0.1667;--jx:0.1579;--cols:19" aria-hidden="true">
+              <svg class="wu-tall" viewBox="0 -234 144 234"><path d="M0 0V-234H126V-221H144V0Z" fill="url(#wu-due)"/><path class="wu-sent" d="" fill="url(#wu-out)"/></svg>
+              <svg class="wu-wide" viewBox="0 0 342 39"><path d="M0 0H342V39H0Z" fill="url(#wu-due)"/><path class="wu-sent" d="" fill="url(#wu-out)"/></svg>
+            </span>
+            <span class="wu-day" aria-hidden="true">D8</span>
+          </a></li>
+        </ol>
+      </nav>
+    </div>
+    <div class="wu-end">
+      <span>© 2026 Orangepost · <a href="https://github.com/0xpratzyy/orangepost/blob/main/LICENSE">MIT license</a></span>
+      <span>10,000 a day by day 17</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const footer = document.querySelector('.wu'), list = footer.querySelector('ol');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const W = 18, H = 13, SPEED = 1 / 10, HOLD = .4; // a day every ten seconds, then a pause at the top
+  const tall = k => { const f = Math.floor(k / 8), r = k % 8; return k ? 'M0 0V' + -(f + (r ? 1 : 0)) * H + 'H' + (r ? r * W + 'V' + -f * H + 'H' + 8 * W : 8 * W) + 'V0Z' : ''; };
+  const wide = k => { const f = Math.floor(k / 3), r = k % 3; return k ? 'M0 0H' + (f + (r ? 1 : 0)) * W + 'V' + (r ? r * H + 'H' + f * W + 'V' + 3 * H : 3 * H) + 'H0Z' : ''; };
+  const days = [...list.children].map(el => {
+    const cap = +el.dataset.cap;
+    return { el, cap, link: el.firstElementChild, step: el.querySelector('.wu-step'), sent: el.querySelector('.wu-count b'),
+      sets: [[el.querySelector('.wu-tall .wu-sent'), Math.round(cap / 10), tall, -1], [el.querySelector('.wu-wide .wu-sent'), Math.round(cap / 25), wide, -1]], state: '', text: null };
+  });
+  const s = { t: 4.46, held: false, seen: false, raf: 0, last: 0 };
+
+  function draw() {
+    const now = Math.min(days.length - 1, Math.floor(s.t)), part = Math.min(1, s.t - now);
+    days.forEach((d, i) => {
+      const p = i < now ? 1 : i > now ? 0 : part, state = i < now ? 'done' : i > now ? 'next' : 'today';
+      if (state !== d.state) d.el.dataset.day = d.state = state;
+      for (const set of d.sets) {
+        const k = Math.round(set[1] * p);
+        if (k !== set[3]) set[0].setAttribute('d', set[2](set[3] = k));
+      }
+      const text = i === now ? (p === 1 ? d.cap : Math.min(d.cap, d.sets[0][3] * 10)).toLocaleString('en-US') + ' / ' : '';
+      if (text !== d.text) d.sent.textContent = d.text = text;
+    });
+  }
+  function tick(now) {
+    s.raf = 0;
+    s.t = (s.t + Math.min(.1, (now - s.last) / 1000) * SPEED) % (days.length + HOLD);
+    s.last = now;
+    draw();
+    run(now);
+  }
+  function run(now) {
+    if (s.raf || !s.seen || s.held || still.matches) return;
+    s.last = now ?? performance.now();
+    s.raf = requestAnimationFrame(tick);
+  }
+  const stop = () => { cancelAnimationFrame(s.raf); s.raf = 0; };
+  const hold = on => { s.held = on; on ? stop() : run(); };
+  const dayOf = el => days.findIndex(d => d.el.contains(el));
+
+  // The pointer is the clock: across a day sends that day's mail.
+  list.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    const i = dayOf(e.target);
+    if (i < 0) return;
+    const r = days[i].step.getBoundingClientRect();
+    s.t = i + Math.max(0, Math.min(.9999, (e.clientX - r.left - 6) / (r.width - 12)));
+    hold(true);
+    draw();
+  });
+  list.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hold(list.contains(document.activeElement) && document.activeElement.matches(':focus-visible')); });
+  list.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    s.t = dayOf(e.target) + .9999;
+    hold(true);
+    draw();
+  });
+  list.addEventListener('focusout', e => { if (!list.contains(e.relatedTarget)) hold(false); });
+  still.addEventListener('change', () => still.matches ? stop() : run());
+  new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; s.seen ? run() : stop(); }).observe(footer);
+  draw();
+})();
+</script>
+</body>
+</html>

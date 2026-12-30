@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>product-footer: footers only your product could have</title>
+<meta name="claude:search" content="product-footer, a free agent skill that designs website footers from the product itself, with live examples">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free skill for Claude Code, Cursor and Codex. It finds the thing your users work with and makes your footer links the parts of it.">
+<meta property="og:title" content="Your footer could be anyone’s.">
+<meta property="og:description" content="A free skill that makes one only your product could have. See it work, live.">
+<meta property="og:url" content="{home}">
+<meta property="og:image" content="{home}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0000ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<div class="hero" data-scene>
+  <header class="top wrap">
+    <a class="mark" href="#main">product-footer</a>
+    <nav aria-label="Main"><a href="#refs">Examples</a><a href="#install">Install</a><a href="https://github.com/0xpratzyy/product-footer">GitHub</a></nav>
+  </header>
+  <div class="hero-in wrap" id="main">
+    <h1>Your footer could be anyone’s.</h1>
+    <div class="hero-side">
+      <p>This free skill makes one only your product could have. It finds what your users work with all day and turns your links into the parts of it.</p>
+      <a class="go" href="#install">Get the skill</a>
+    </div>
+  </div>
+  <!-- build:hero -->
+  <div class="fly" aria-hidden="true"></div>
+</div>
+
+<main>
+<!-- build:first -->
+<!-- build:examples -->
+
+<section class="slot" id="swap" aria-labelledby="swap-h">
+  <div class="wrap">
+    <div class="slot-top">
+      <h2 id="swap-h">Pull until it fits.</h2>
+      <p>This is the first test the skill runs on its own ideas: put someone else’s name on the footer. If it still works, the idea was only decoration.</p>
+    </div>
+    <div class="machine">
+      <div class="reels">
+        <div class="reel"><span id="reel-who">Blue Door Bakery</span></div>
+        <div class="reel"><span id="reel-on">on an edit timeline</span></div>
+      </div>
+      <button class="lever" id="pull" type="button"><span class="arm" aria-hidden="true"><i></i></span><span class="lever-word">Pull</span></button>
+    </div>
+    <div class="answer">
+      <p class="verdict" id="verdict" aria-live="polite"><b>Nope.</b> <span>Blue Door Bakery doesn’t cut film.</span></p>
+      <form class="own"><label for="who">Or your own name</label><input id="who" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Your company"></form>
+    </div>
+  </div>
+  <div class="tray" inert aria-hidden="true"></div>
+</section>
+
+<section class="wrap tests" aria-labelledby="tests-h">
+  <h2 id="tests-h">Three more it has to pass.</h2>
+  <dl>
+    <div><dt>Delete</dt><dd>Take away everything that isn’t a link. If a normal footer is left, the idea was only sitting next to the links.</dd></div>
+    <div><dt>Stranger</dt><dd>Someone who has never seen the product still finds Pricing and Privacy in a second or two.</dd></div>
+    <div><dt>Label</dt><dd>Your real labels fit at phone width, the longest one too.</dd></div>
+  </dl>
+</section>
+
+<section class="check" id="check" aria-labelledby="check-h">
+  <div class="wrap check-top">
+    <h2 id="check-h">We broke this one. Find all six.</h2>
+    <p>Click everything that’s wrong with it.</p>
+  </div>
+  <!-- build:broken -->
+  <div class="wrap score">
+    <div>
+      <p class="tally" aria-live="polite"><b id="tally">0 of 6</b> <span id="hint">Go on, poke it.</span></p>
+      <button type="button" id="reveal">Let the script do it</button>
+    </div>
+    <ol class="faults">
+      <li data-fault="snail">FAIL  Still moves with reduced motion switched on</li>
+      <li data-fault="grow">FAIL  Hovering "Pricing" changes the footer's height</li>
+      <li data-fault="cut">FAIL  "Refunds for things that arrived" is cut off</li>
+      <li data-fault="dead">FAIL  "Careers" goes nowhere (href "#")</li>
+      <li data-fault="under">FAIL  Something sits on top of "Contact", so it can't be clicked in the middle</li>
+      <li data-fault="pale">FAIL  "Terms" is low contrast</li>
+    </ol>
+  </div>
+  <p class="wrap check-why"><span>The skill brings a script that opens your footer in a real browser at five widths, hovers it, tabs through it and turns motion off. Those lines are its own words. Your agent fixes what fails, then looks at the screenshots, because no script can tell whether a footer is any good.</span></p>
+</section>
+
+<section class="install" id="install" aria-labelledby="install-h">
+  <div class="wrap">
+    <h2 id="install-h">Free. Take it.</h2>
+    <div class="cmd"><pre id="cmd">npx skills add 0xpratzyy/product-footer</pre><button type="button" id="copy">Copy</button></div>
+    <p class="else">It asks which agent you use: Claude Code, Cursor, Codex and others. Or copy <a href="https://github.com/0xpratzyy/product-footer/tree/main/skills/product-footer">the folder</a> into your agent’s skills yourself. The browser check needs Node and Playwright.</p>
+    <div class="asks">
+      <h3>Then ask for it</h3>
+      <ul>
+        <li>Make a footer for this site that could only be ours.</li>
+        <li>Our footer is four boring columns. Redo it from the product itself.</li>
+        <li>I like this footer [screenshot]. Do for us what it does for them.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-top">
+    <p class="foot-name">product-footer</p>
+    <p>Made by <a href="https://refs.video">Refs</a>. This one is a pile of footers: the last line of each, one on top of the other. <a href="https://github.com/0xpratzyy/product-footer/blob/main/LICENSE">MIT license</a></p>
+  </div>
+  <nav aria-label="Footer"><ul class="sheets">
+<!-- build:sheets -->
+  </ul></nav>
+</footer>
+<script defer src="site.js"></script>
+</body>
+</html>

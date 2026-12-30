@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchcut footer</title>
+<style>
+/* Roboto Flex and Roboto Serif, both SIL OFL 1.1. Latin subset, weight and width axes kept. */
+@font-face { font-family: 'Roboto Flex'; src: url('fonts/roboto-flex-latin.woff2') format('woff2'); font-weight: 100 1000; font-stretch: 25% 151%; font-display: swap; }
+@font-face { font-family: 'Roboto Serif'; src: url('fonts/roboto-serif-latin.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 100%; font-display: swap; }
+
+/* ---------- stand-in for the end of the page ---------- */
+body { margin: 0; background: #0C0C0D; }
+.page { box-sizing: border-box; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 96px clamp(16px, 4vw, 40px); max-width: 1180px; margin: 0 auto; background: #0C0C0D; color: #F2F3F4; font: 400 17px/1.55 'Roboto Flex', system-ui, sans-serif; }
+.page h2 { margin: 0; font-size: clamp(38px, 6vw, 68px); font-weight: 550; line-height: 1.02; letter-spacing: -.035em; max-width: 14ch; }
+.page h2 span { color: #8A8E92; }
+.page p { margin: 0; max-width: 56ch; color: #C4C7CA; }
+.page code { font: 400 14px/1.6 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; border-top: 1px solid #2D3033; border-bottom: 1px solid #2D3033; padding: 18px 0; }
+
+/* ---------- the footer ---------- */
+.max {
+  --ice: #86E4F0; --edge: #0C0C0D;
+  --row: 68px; --type: 58px; --gut: clamp(16px, 4vw, 40px);
+  display: block; box-sizing: border-box; overflow-x: clip;
+  background: #0C0C0D; color: #F2F3F4;
+  font-family: 'Roboto Flex', system-ui, sans-serif; font-size: 14px; font-weight: 450; font-style: normal; font-stretch: 112%;
+  line-height: 1.45; letter-spacing: .012em; text-align: left; text-transform: none; text-indent: 0; word-spacing: 0; white-space: normal;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+}
+.max *, .max *::before, .max *::after { box-sizing: border-box; }
+.max ul { list-style: none; margin: 0; padding: 0; }
+.max a { color: inherit; text-decoration: none; }
+
+/* A row is one crop of a page. Every shot in it puts its word on the same centre, baseline and cap height. */
+.max .rows a { position: relative; display: block; height: var(--row); overflow: hidden; font-size: var(--type); line-height: var(--row); }
+.max .shot { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); white-space: pre; visibility: hidden; background: var(--bg); color: var(--ink); }
+.max .shot[data-on] { visibility: visible; }
+.max .serif { font-family: 'Roboto Serif', Georgia, serif; }
+.max .paper    { --bg: #F2F3F4; --ink: #0E0F10; --far: #85898C; }
+.max .grey     { --bg: #DADCDE; --ink: #0E0F10; --far: #777B7E; }
+.max .stone    { --bg: #C2C6C9; --ink: #0E0F10; --far: #686C6F; }
+.max .ash      { --bg: #2F3336; --ink: #F2F3F4; --far: #8C9094; }
+.max .graphite { --bg: #1A1C1D; --ink: #F2F3F4; --far: #73777A; }
+.max .night    { --bg: #0C0C0D; --ink: #F2F3F4; --far: #666A6E; }
+
+.max .shot > * { font: inherit; letter-spacing: inherit; transform: translateX(var(--dx, 0)); }
+.max .shot i { justify-self: start; color: var(--far); filter: blur(2.6px); }
+.max .shot i:first-child { justify-self: end; }
+.max .shot i::before { content: attr(data-t); }
+.max .shot u { position: absolute; left: max(var(--gut), calc(50% - 680px)); bottom: 13px; font: 500 19px/1 'Roboto Flex', system-ui, sans-serif; letter-spacing: .01em; text-decoration: none; color: var(--far); filter: blur(1.7px); }
+.max .shot u::before { content: attr(data-t); }
+.max .shot b { position: relative; z-index: 1; paint-order: stroke fill; }
+.max .shot b::before { content: attr(data-w); position: absolute; left: 0; top: 0; z-index: -1; color: transparent; }
+
+/* The highlight: a thin ice stroke hugging the letters, a hairline of graphite outside it. */
+.max [data-live] .shot b { -webkit-text-stroke: .078em var(--ice); }
+.max [data-live] .shot b::before { -webkit-text-stroke: .115em var(--edge); }
+
+.max .src { position: absolute; z-index: 2; right: var(--gut); top: 50%; margin-top: -13px; height: 26px; padding: 0 9px; border-radius: 4px; background: #0C0C0D; color: #F2F3F4; font-size: 12.5px; font-weight: 500; font-stretch: 112%; line-height: 26px; letter-spacing: .02em; white-space: nowrap; visibility: hidden; }
+.max [data-live] .src { visibility: visible; }
+@media (hover: hover) {
+  .max .rows a:hover .shot b { -webkit-text-stroke: .078em var(--ice); }
+  .max .rows a:hover .shot b::before { -webkit-text-stroke: .115em var(--edge); }
+  .max .rows a:hover .src { visibility: visible; }
+}
+
+.max a:focus-visible { outline: none; }
+.max .rows a:focus-visible::after { content: ''; position: absolute; inset: 0; z-index: 3; border: 3px solid var(--ice); box-shadow: inset 0 0 0 2px var(--edge); }
+
+/* The end card: the film's last shot, on the same centre. */
+.max .end { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline; gap: 0 32px; padding: 22px var(--gut) 26px; color: #9CA0A4; }
+.max .mark { color: #F2F3F4; font-size: var(--type); font-weight: 650; line-height: var(--row); letter-spacing: -.045em; font-stretch: 100%; transform: translateX(-0.0386em); }
+.max .end > span { text-wrap: balance; }
+.max .fine { display: flex; justify-content: flex-end; align-items: baseline; gap: 0 18px; }
+.max .fine ul { display: flex; gap: 18px; }
+.max .fine a { display: inline-block; padding: 6px 0; }
+.max .end a:hover { color: var(--ice); }
+.max .end a:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; border-radius: 2px; }
+
+@media (max-width: 1320px) {
+  .max .shot u { display: none; }
+}
+@media (max-width: 860px) {
+  .max .end { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-top: 14px; padding-bottom: 14px; }
+  .max .mark { order: -1; }
+  .max .fine { flex-wrap: wrap; justify-content: center; }
+  .max .fine a { padding: 11px 6px; }
+}
+@media (max-width: 600px) {
+  .max { --row: 58px; --type: 50px; }
+  .max .src { display: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="page">
+  <h2>One command. <span>Then ask for a cut.</span></h2>
+  <p>You need ffmpeg and uv. The first run installs the Python packages and, if there is no Chromium for Playwright, Claude fetches one. Free, MIT, no API key.</p>
+  <code>git clone https://github.com/0xpratzyy/matchcut ~/.claude/skills/matchcut</code>
+</main>
+
+<footer class="max">
+  <nav aria-label="Footer">
+    <ul class="rows" role="list">
+<li><a href="https://matchcut.refs.video/#install" aria-label="Install">
+          <span class="shot paper serif" style="font-weight:900;font-stretch:50%;--dx:-0.0010em" data-on><i data-t="The weekend plan, and how to "></i><b data-w="install">install</b><i data-t=" a skylight without ringing your brother first"></i></span>
+          <span class="shot graphite" style="font-weight:300;font-stretch:151%;--dx:0.0054em" aria-hidden="true"><i data-t="Nine artists "></i><b data-w="install">install</b><i data-t=" a river in an old tram shed"></i></span>
+          <span class="shot stone" style="font-weight:900;font-stretch:25%;letter-spacing:0.01em;--dx:-0.0023em" aria-hidden="true"><i data-t="THE TOWN THAT ASKED A CHOIR TO "></i><b data-w="INSTALL">INSTALL</b><i data-t=" ITS NEW BELLS, AND WHAT IT SOUNDS LIKE NOW"></i></span>
+          <span class="src" aria-hidden="true">matchcut.refs.video</span>
+        </a></li>
+        <li data-live><a href="https://matchcut.refs.video/demo/demo-16x9.mp4" aria-label="Demo">
+          <span class="shot night" style="font-weight:1000;font-stretch:25%;letter-spacing:0.015em;--dx:0.0041em" data-on><i data-t="INSIDE THE NINETY-SECOND SYNTH "></i><b data-w="DEMO">DEMO</b><i data-t=" THAT SOLD OUT A VILLAGE HALL TWO NIGHTS RUNNING"></i></span>
+          <span class="shot grey serif" style="font-weight:400;font-stretch:100%;letter-spacing:-0.01em;--dx:-0.0050em" aria-hidden="true"><i data-t="A folding boat steals the "></i><b data-w="demo">demo</b><i data-t=" day at a very small fair"></i></span>
+          <span class="shot ash" style="font-weight:650;font-stretch:100%;letter-spacing:-0.03em;--dx:-0.0150em" aria-hidden="true"><i data-t="She lost the first "></i><b data-w="demo">demo</b><i data-t=" tape, then found it in a piano"></i></span>
+          <span class="src" aria-hidden="true">matchcut.refs.video</span>
+        </a></li>
+        <li><a href="https://matchcut.refs.video/#try" aria-label="Try">
+          <span class="shot stone" style="font-weight:300;font-stretch:151%;letter-spacing:-0.01em;--dx:-0.0079em" data-on><i data-t="Seven desk lamps to "></i><b data-w="try">try</b><i data-t=" at home before you choose"></i></span>
+          <span class="shot graphite serif" style="font-weight:700;font-stretch:75%;--dx:0.0025em" aria-hidden="true"><i data-t="The best thing to "></i><b data-w="try">try</b><i data-t=" with a cello nobody has tuned since spring"></i></span>
+          <span class="shot paper" style="font-weight:1000;font-stretch:151%;letter-spacing:-0.02em;--dx:-0.0173em" aria-hidden="true"><i data-t="Critics "></i><b data-w="try">try</b><i data-t=" the chair with no legs"></i><u data-t="Design  /  Seating"></u></span>
+          <span class="src" aria-hidden="true">matchcut.refs.video</span>
+        </a></li>
+        <li><a href="https://github.com/0xpratzyy/matchcut" aria-label="Code">
+          <span class="shot ash" style="font-weight:1000;font-stretch:151%;letter-spacing:-0.02em;--dx:-0.0107em" data-on><i data-t="A dress "></i><b data-w="code">code</b><i data-t=" for a party at dawn"></i><u data-t="Style      Parties"></u></span>
+          <span class="shot grey serif" style="font-weight:500;font-stretch:50%;--dx:-0.0010em" aria-hidden="true"><i data-t="Found in the lining of an old jumper: a knitted "></i><b data-w="code">code</b><i data-t=", and the grandmother who could still read it"></i></span>
+          <span class="shot night" style="font-weight:350;font-stretch:25%;letter-spacing:0.01em;--dx:0.0021em" aria-hidden="true"><i data-t="What the area "></i><b data-w="code">code</b><i data-t=" on a lost postcard told two strangers about the street they both grew up on"></i></span>
+          <span class="src" aria-hidden="true">github.com</span>
+        </a></li>
+        <li><a href="https://github.com/0xpratzyy/matchcut/blob/main/demo/demo-9x16.sources.md" aria-label="Sources">
+          <span class="shot paper serif" style="font-weight:400;font-stretch:100%;letter-spacing:-0.01em;--dx:-0.0050em" data-on><i data-t="Five "></i><b data-w="sources">sources</b><i data-t=" of evening light, and the one most kitchens get wrong"></i><u data-t="Home  /  Rooms  /  Light"></u></span>
+          <span class="shot graphite" style="font-weight:900;font-stretch:25%;letter-spacing:0.015em;--dx:0.0070em" aria-hidden="true"><i data-t="WHERE BLUE COMES FROM: THE THREE OLD "></i><b data-w="SOURCES">SOURCES</b><i data-t=" OF INK THAT PAINTERS STILL ARGUE ABOUT"></i></span>
+          <span class="shot stone" style="font-weight:650;font-stretch:100%;letter-spacing:-0.03em;--dx:-0.0157em" aria-hidden="true"><i data-t="A map of all the "></i><b data-w="sources">sources</b><i data-t=" of one very long river"></i></span>
+          <span class="src" aria-hidden="true">github.com</span>
+        </a></li>
+        <li><a href="https://github.com/0xpratzyy/matchcut/blob/main/LICENSE" aria-label="License">
+          <span class="shot night serif" style="font-weight:500;font-stretch:50%;--dx:0.0010em" data-on><i data-t="Poet has her "></i><b data-w="license">license</b><i data-t=" renewed for another ten years, with no questions asked about the commas"></i><u data-t="Books      Verse      Letters"></u></span>
+          <span class="shot grey" style="font-weight:300;font-stretch:151%;letter-spacing:-0.01em;--dx:-0.0399em" aria-hidden="true"><i data-t="You need a "></i><b data-w="license">license</b><i data-t=" to fly this kite"></i><u data-t="Weather  /  Outdoors"></u></span>
+          <span class="shot ash serif" style="font-weight:900;font-stretch:50%;--dx:0.0015em" aria-hidden="true"><i data-t="The bakers who "></i><b data-w="license">license</b><i data-t=" a sourdough, and the lawyers who came for lunch and stayed"></i></span>
+          <span class="src" aria-hidden="true">github.com</span>
+        </a></li>
+        <li><a href="https://refs.video/" aria-label="Refs">
+          <span class="shot stone" style="font-weight:800;font-stretch:75%;letter-spacing:-0.005em;--dx:-0.0118em" data-on><i data-t="WHISTLE MAKERS GIVE THE "></i><b data-w="REFS">REFS</b><i data-t=" A SOFTER NOTE FOR SUNDAY GAMES"></i></span>
+          <span class="shot graphite serif" style="font-weight:150;font-stretch:100%;letter-spacing:-0.01em;--dx:-0.0010em" aria-hidden="true"><i data-t="How two "></i><b data-w="refs">refs</b><i data-t=" timed a snail race to the second"></i><u data-t="Sport      Results"></u></span>
+          <span class="shot paper" style="font-weight:1000;font-stretch:25%;letter-spacing:0.01em;--dx:0.0001em" aria-hidden="true"><i data-t="THE "></i><b data-w="REFS">REFS</b><i data-t=" WHO CYCLE TO EVERY MATCH, WHATEVER THE HILL, AND THE THERMOS THEY SHARE"></i></span>
+          <span class="src" aria-hidden="true">refs.video</span>
+        </a></li>
+    </ul>
+  </nav>
+  <div class="end">
+    <span>Every word, a different page. Locked to one spot.</span>
+    <a class="mark" href="https://matchcut.refs.video/">matchcut</a>
+    <div class="fine">
+      <span>© 2026 Refs</span>
+      <ul role="list">
+        <li><a href="https://refs.video/terms">Terms</a></li>
+        <li><a href="https://refs.video/privacy">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+const footer = document.querySelector('.max');
+const list = footer.querySelector('.rows');
+const rows = [...list.children].map((el) => ({ el, shots: [...el.querySelectorAll('.shot')], i: 0 }));
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+const BEAT = 60000 / 124;   // matchcut's default tempo, 124 bpm
+const REST = 8;             // idle: one cut every eight beats, one row further down
+const RUN = 8;              // a row that is pointed at cuts for eight beats, then holds
+let live = rows.findIndex((r) => r.el.hasAttribute('data-live'));
+let held = false, seen = false, left = 0, timer = 0;
+
+function light(n) {
+  if (n === live) return;
+  rows[live].el.removeAttribute('data-live');
+  rows[live = n].el.setAttribute('data-live', '');
+}
+// the match cut: the page changes, the word stays where it is
+function cut(row) {
+  row.shots[row.i].removeAttribute('data-on');
+  row.i = (row.i + 1) % row.shots.length;
+  row.shots[row.i].setAttribute('data-on', '');
+}
+function next() {
+  clearTimeout(timer);
+  if (!seen || still.matches) return;
+  if (held) { if (left > 0) timer = setTimeout(() => { left--; cut(rows[live]); next(); }, BEAT); }
+  else timer = setTimeout(() => { light((live + 1) % rows.length); cut(rows[live]); next(); }, BEAT * REST);
+}
+function take(li) {
+  const n = rows.findIndex((r) => r.el === li);
+  if (n < 0 || (held && n === live)) return;
+  held = true; left = RUN - 1;
+  light(n); cut(rows[n]); next();
+}
+function release() { if (held) { held = false; next(); } }
+
+list.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch') take(e.target.closest('li')); });
+list.addEventListener('pointerleave', () => {
+  const li = list.contains(document.activeElement) && document.activeElement.closest('li');
+  li ? take(li) : release();
+});
+list.addEventListener('focusin', (e) => take(e.target.closest('li')));
+list.addEventListener('focusout', (e) => { if (!list.contains(e.relatedTarget)) release(); });
+still.addEventListener('change', next);
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; next(); }).observe(footer);
+</script>
+</body>
+</html>
