@@ -1,98 +1,78 @@
 # product-footer
 
-**Your footer could be anyone's. This skill makes one only your product could have.**
+**Make your footer look like your product.**
 
-**[See it work](https://product-footer.vercel.app/)**: six footers, a slot machine, and one we broke on purpose.
+A free skill for Claude Code, Cursor and Codex. It looks at what you make and builds your footer from it.
 
-![Plain link columns turn into a video editor's timeline, then into other products' footers](docs/demo.gif)
+**[See the examples](https://product-footer.vercel.app)**
 
-A free skill for coding agents. It looks at your product, finds the thing your users work with all day, and turns your footer's links into the parts of it. [Refs](https://refs.video) is a library of videos taken apart shot by shot, so its footer is an edit timeline and every link is a clip.
+![Plain footer links move into place and become a video timeline, a game, a song and more](docs/demo.gif)
 
-It doesn't add a picture next to four link columns. The links are the picture.
-
-## Install
+## Get it
 
 ```sh
 npx skills add 0xpratzyy/product-footer
 ```
 
-It asks which agent you use. Or copy the folder in yourself:
-
-```sh
-git clone https://github.com/0xpratzyy/product-footer
-mkdir -p ~/.claude/skills && cp -r product-footer/skills/product-footer ~/.claude/skills/    # Claude Code
-mkdir -p ~/.cursor/skills && cp -r product-footer/skills/product-footer ~/.cursor/skills/    # Cursor
-```
-
-Then ask your agent:
+Then tell your AI:
 
 ```text
-Make a footer for this site that could only be ours.
+Make a footer for my site.
 ```
+
+You can also show it a footer you like:
+
 ```text
-Our footer is four boring columns. Redo it from the product itself.
-```
-```text
-I like this footer [screenshot]. Do for us what it does for them.
+I like this footer [screenshot]. Do the same kind of thing for us.
 ```
 
 ## Examples
 
-| Product | Where the idea was found | So a link is |
+| Product | It's about | So the links are |
 |---|---|---|
-| [Refs](skills/product-footer/examples/refs-timeline/index.html) | its users spend the day in an edit timeline | a clip |
-| [GameLooks](skills/product-footer/examples/gamelooks-frame/index.html) | the corner marks on its home page | a thing in the game |
-| [Matchcut](skills/product-footer/examples/matchcut-headlines/index.html) | its contact sheet of blurred headlines | the word in focus |
-| [botgate](skills/product-footer/examples/botgate-blocklist/index.html) | a list of 70 bots in the repo | a name left standing |
-| [Claude Wrapped](skills/product-footer/examples/claude-wrapped-story/index.html) | its story cards, and a seven-letter word | a card in the story |
-| [Orangepost](skills/product-footer/examples/orangepost-warmup/index.html) | a default setting in the code | a day of sending |
+| [Spotify](skills/product-footer/examples/spotify-lyrics/index.html) | music | song lyrics |
+| [Refs](skills/product-footer/examples/refs-timeline/index.html) | video | clips in a video |
+| [Duolingo](skills/product-footer/examples/duolingo-path/index.html) | lessons | lessons |
+| [GameLooks](skills/product-footer/examples/gamelooks-frame/index.html) | games | things in a game |
+| [Claude](skills/product-footer/examples/claude-reply/index.html) | answers | words in the answer |
+| [T3 Code](skills/product-footer/examples/t3code-threads/index.html) | giving jobs to AI | jobs |
 
-Refs is live on [refs.video](https://refs.video). The others were made as examples and aren't on those products' sites. Clone the repo to open them, or see them live on [the site](https://product-footer.vercel.app/). Claude Wrapped is fan-made and not affiliated with Anthropic.
+Refs and GameLooks are ours. The Refs one is live on [refs.video](https://refs.video). We made the Spotify, Duolingo, Claude and T3 Code ones to show the idea. Those companies didn't make them or ask for them.
 
-## What it does
+The files are in [skills/product-footer/examples](skills/product-footer/examples). There are a few more in there too. Open any `index.html` in your browser.
 
-1. Opens the product: the app, the code, the files it produces, the current footer. A tagline only gives you the category.
-2. Finds three ideas from three different places, and puts each through four tests.
-3. Lists your real links before drawing anything. It doesn't invent pages to fill a shape.
-4. Draws it at rest, in your own type and colours, then gives it one behaviour.
-5. Rearranges it for phones, with every link still there.
-6. Checks it in a real browser, looks at the screenshots, and fixes what it sees.
+## How it works
 
-The four tests:
+1. It opens your product and looks at what people do in it.
+2. It thinks of three ideas and drops the ones that could belong to anyone.
+3. It uses your real links. It doesn't make up pages.
+4. It builds the footer in your own fonts and colours.
+5. It makes a phone version with every link still there.
+6. It opens the footer in a real browser, checks it, and fixes what's wrong.
 
-- **Swap.** Put another company's name on it. If it still works, it was decoration.
-- **Delete.** Remove everything that isn't a link. If a normal footer is left, the links weren't in the idea.
-- **Stranger.** Someone new still finds Pricing and Privacy in a second or two.
-- **Label.** Your real labels fit at phone width.
+## Check any footer
 
-## The checker works on any footer
+The skill comes with a small script. It works on any site:
 
 ```sh
-node skills/product-footer/scripts/check-footer.mjs https://your-site.com --out /tmp/footer-check
+node skills/product-footer/scripts/check-footer.mjs https://your-site.com
 ```
 
-It opens the page at five widths, hovers it, tabs through it and turns motion off. It reports clipped or overlapping labels, dead links, links that vanish on phones, low contrast, small tap targets, missing focus, height that jumps, and motion that ignores the reduced-motion setting. It needs Node and `playwright-core` with a Chrome or Chromium, and tells you what to run if either is missing.
+It finds cut-off words, dead links, links missing on phones, text that's too pale, and more. It needs Node and Playwright. To see it find things, run it on [a footer we broke on purpose](tests/broken-footer.html).
 
-To see it complain, run it on [tests/broken-footer.html](tests/broken-footer.html), which has six mistakes in it on purpose.
+## Good to know
 
-It can't tell you whether the footer is any good.
+- Some sites should have a plain footer, like a hospital's. The skill will tell you.
+- It needs to see your product. With only a name, the ideas will be weak.
+- It checks in Chrome. Look at yours in Safari and Firefox too.
+- We tested it on three products, with and without the skill. A separate AI judge, who didn't know which was which, picked the skill's footer two times out of three. That's a small test.
 
-## Does it help?
+## The website
 
-We tried it on three real products. Each got two footers from the same brief, one made with the skill and one without. A separate agent then judged each pair without knowing which was which. It picked the one made with the skill two times out of three. In the one it lost, the other footer was bolder, so the skill now says that quiet doesn't mean faint. Three pairs and one judge is a small test.
-
-## What it won't do
-
-- Some products should have a plain footer. If people arrive worried (medical, legal, government), the skill says so and sets a quiet one.
-- It needs something to look at. With only a name and a tagline you'll get the category's idea, which is the one everybody has.
-- The checks run in Chromium. Look at yours in Safari and Firefox too.
-
-## The site
-
-`site/` builds the demo page from the same example files the skill ships: run `node site/build.mjs`, then open `site/dist/index.html`. No dependencies.
+`node site/build.mjs` builds it into `site/dist`.
 
 ## License
 
-MIT. The fonts in `site/fonts` and in the examples are under the SIL Open Font License, see [FONTS.md](FONTS.md).
+MIT. The fonts are under the SIL Open Font License, see [FONTS.md](FONTS.md).
 
 Made by [Refs](https://refs.video?from=product-footer).

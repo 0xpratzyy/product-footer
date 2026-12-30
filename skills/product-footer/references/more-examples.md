@@ -26,6 +26,15 @@ Self-hosted email sending on your own Cloudflare account.
 
 Open `examples/orangepost-warmup/index.html`.
 
+## Four products everyone knows
+
+Concepts, not made by those companies. They show how little it takes when the product is familiar: one idea, one behaviour, about nine links.
+
+- **Spotify, from the lyrics view.** The links are the lines of the song, huge, and they light up one after another. Point at one and the song jumps there. Passed over: a track list (needs made-up run times) and a sound wave (any audio company). Open `examples/spotify-lyrics/index.html`.
+- **Duolingo, from the lesson path.** Each link is a round raised button on the winding path, and it squashes when you press it. Passed over: a "start" bubble, because it makes one link look picked. Open `examples/duolingo-path/index.html`.
+- **Claude, from a chat.** The links are words in the reply. Touch one and the bubble above types the question it answers. Passed over: suggestion chips under a message box (any chatbot). Open `examples/claude-reply/index.html`.
+- **T3 Code, from its sidebar.** Each link is a thread with its state. Point at one and it goes to work, then it is done. Passed over: a code diff (any code tool). Open `examples/t3code-threads/index.html`.
+
 ## GameLooks: found on its own home page
 
 A library of how games look, with the pictures taken apart.

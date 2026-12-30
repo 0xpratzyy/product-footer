@@ -11,10 +11,13 @@ These fonts come with the examples and the site, as latin subsets. Each is under
 | Geist | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) |
 | Geist Mono | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) |
 | Geist Pixel | Copyright 2026 The Geist Project Authors (https://github.com/vercel/geist-font) |
+| Hanken Grotesk | Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk) |
 | JetBrains Mono | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) |
 | Newsreader | Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) |
+| Nunito | Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito) |
 | Roboto Flex | Copyright 2017 The Roboto Flex Project Authors (https://github.com/TypeNetwork/Roboto-Flex) |
 | Roboto Serif | Copyright 2020 The Roboto Serif Project Authors (https://github.com/googlefonts/RobotoSerif) |
+| Source Serif 4 | Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif) |
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

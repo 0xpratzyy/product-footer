@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spotify lyrics footer (concept)</title>
+<!-- Concept. Not made by Spotify. The links are the lines of the song. -->
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+body{margin:0;background:#121212}
+.spt-page{min-height:100vh;box-sizing:border-box;padding:64px clamp(24px,4.5vw,64px);display:flex;align-items:flex-end;color:#b3b3b3;font:500 18px/1.5 Figtree,system-ui,sans-serif}
+
+.spt{--green:#1c9148;--wait:#07130b;--now:#fff;--past:#c3ead0;
+  container-type:inline-size;background:var(--green);color:var(--wait);
+  font:800 16px/1.4 Figtree,system-ui,sans-serif;text-align:left;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.spt *{box-sizing:border-box;margin:0;padding:0}
+.spt-in{position:relative;max-width:1440px;margin:0 auto;padding:40px clamp(24px,4.45cqi,64px) 36px}
+
+/* the song */
+.spt-song{list-style:none;font-size:min(5.7cqi,82px);line-height:1.19;letter-spacing:-.035em}
+.spt-line{display:inline;white-space:nowrap;color:var(--wait);transition:color .35s}
+.spt-end::after{content:"\A";white-space:pre}
+.spt-link{position:relative;display:inline-block;color:inherit;text-decoration:none;border-radius:.1em}
+.spt-link:hover,.spt-link:hover+.spt-comma{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}
+.spt-link:focus-visible{outline:3px solid var(--now);outline-offset:3px}
+/* a white copy of the words, uncovered from left to right as the line is sung */
+.spt-link::after{content:attr(data-line);content:attr(data-line)/"";position:absolute;left:0;top:0;color:var(--now);pointer-events:none;
+  opacity:0;clip-path:inset(-10% 100% -10% -2%);transition:opacity .35s,clip-path 0s .35s}
+.spt-line[data-s=past]{color:var(--past);transition-duration:.6s}
+.spt-line[data-s=now]{color:var(--now);transition:color 0s var(--d,0s)}
+.spt-line[data-s=now] .spt-link::after{opacity:1;clip-path:inset(-10% -2% -10% -2%);transition:opacity 0s,clip-path var(--d,0s) linear}
+/* without script, the line under the pointer is still the one that lights */
+.spt:not([data-on]) .spt-line:hover{color:var(--now)}
+.spt:not([data-on]) .spt-song:hover .spt-line[data-s=now]:not(:hover){color:var(--wait)}
+.spt:not([data-on]) .spt-link::after{content:none}
+
+.spt-play{position:absolute;top:52px;right:clamp(24px,4.45cqi,64px);width:76px;height:76px;border:0;border-radius:50%;
+  background:var(--now);color:var(--wait);cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.spt-play[hidden]{display:none}
+.spt-play:hover{transform:scale(1.05)}
+.spt-play:active{transform:scale(.97)}
+.spt-play:focus-visible{outline:3px solid var(--now);outline-offset:4px}
+.spt-play svg{width:32px;height:32px;fill:currentColor;display:block}
+.spt-play[aria-label=Play] .spt-pause,.spt-play[aria-label=Pause] .spt-tri{display:none}
+
+.spt-note{margin-top:22px;font-size:15px;font-weight:600}
+.spt-keep{white-space:nowrap}
+
+/* phone: one link to a line, the button under the thumb */
+@container (max-width:600px){
+  .spt-in{padding-top:32px;padding-bottom:32px}
+  .spt-song{font-size:min(10.6cqi,48px);line-height:1.17}
+  .spt-line{display:block}
+  .spt-end::after{content:none}
+  .spt-comma{display:none}
+  .spt-play{top:auto;bottom:28px;width:64px;height:64px}
+  .spt-play svg{width:28px;height:28px}
+  .spt-note{margin-top:24px;min-height:56px;display:flex;align-items:center;padding-right:84px}
+}
+@media (prefers-reduced-motion:reduce){
+  .spt-line,.spt-line[data-s],.spt-link::after,.spt-line[data-s] .spt-link::after,.spt-play{transition:none}
+}
+</style>
+</head>
+<body>
+<main class="spt-page"><p>The page ends here. Keep scrolling.</p></main>
+
+<footer class="spt">
+  <div class="spt-in">
+    <nav aria-label="Footer">
+      <ul class="spt-song" role="list">
+        <li class="spt-line spt-end" data-s="now"><a class="spt-link spt-name" data-line="Spotify" href="https://www.spotify.com/us/">Spotify</a><span class="spt-comma" aria-hidden="true">,</span></li>
+        <li class="spt-line"><a class="spt-link" data-line="Web Player" href="https://open.spotify.com/">Web Player</a><span class="spt-comma" aria-hidden="true">,</span></li>
+        <li class="spt-line spt-end"><a class="spt-link" data-line="Premium plans" href="https://www.spotify.com/us/premium/">Premium plans</a><span class="spt-comma" aria-hidden="true">,</span></li>
+        <li class="spt-line spt-end"><a class="spt-link" data-line="Import your music" href="https://www.spotify.com/us/import-music/">Import your music</a><span class="spt-comma" aria-hidden="true">,</span></li>
+        <li class="spt-line"><a class="spt-link" data-line="For the Record" href="https://newsroom.spotify.com/">For the Record</a><span class="spt-comma" aria-hidden="true">,</span></li>
+        <li class="spt-line spt-end"><a class="spt-link" data-line="For Artists" href="https://artists.spotify.com/">For Artists</a><span class="spt-comma" aria-hidden="true">,</span></li>
+        <li class="spt-line"><a class="spt-link" data-line="Support" href="https://support.spotify.com/">Support</a><span class="spt-comma" aria-hidden="true">,</span></li>
+        <li class="spt-line"><a class="spt-link" data-line="Legal" href="https://www.spotify.com/us/legal/">Legal</a><span class="spt-comma" aria-hidden="true">,</span></li>
+        <li class="spt-line"><a class="spt-link" data-line="Privacy Policy" href="https://www.spotify.com/us/legal/privacy-policy/">Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <p class="spt-note"><span>Concept. <span class="spt-keep">Not made by Spotify.</span></span></p>
+    <button class="spt-play" type="button" aria-label="Play" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spt-tri" d="M7 4.2c0-.9 1-1.5 1.8-1l12 7.8c.7.5.7 1.500 0 2l-12 7.800c-.8.5-1.800-.1-1.800-1z"/><path class="spt-pause" d="M5.500 3h4a.7.7 0 0 1 .7.7v16.600a.7.7 0 0 1-.7.7h-4a.7.7 0 0 1-.7-.7V3.700a.7.7 0 0 1 .7-.7zm9 0h4a.7.7 0 0 1 .7.7v16.600a.7.7 0 0 1-.7.7h-4a.7.7 0 0 1-.7-.7V3.700a.7.7 0 0 1 .7-.7z"/></svg>
+    </button>
+  </div>
+</footer>
+
+<script type="module">
+const footer = document.querySelector('.spt')
+const song = footer.querySelector('.spt-song')
+const button = footer.querySelector('.spt-play')
+const lines = [...footer.querySelectorAll('.spt-line')]
+const still = matchMedia('(prefers-reduced-motion: reduce)')
+
+let at = 0, timer = 0, seen = false, held = false, playing = !still.matches
+
+// sing line i: the ones before it have been sung, the ones after are waiting
+function sing(i, seconds) {
+  at = i
+  lines[i].style.setProperty('--d', `${seconds}s`)
+  lines.forEach((l, n) => {
+    const s = n < i ? 'past' : n === i ? 'now' : ''
+    if ((l.dataset.s || '') !== s) s ? (l.dataset.s = s) : l.removeAttribute('data-s')
+  })
+}
+const length = (i) => lines[i].textContent.length * 0.085
+function wait(seconds) {
+  clearTimeout(timer)
+  if (!playing || held || !seen) return
+  timer = setTimeout(() => {
+    const i = (at + 1) % lines.length, d = length(i)
+    sing(i, d)
+    wait(d + (i === lines.length - 1 ? 3 : 1))
+  }, seconds * 1000)
+}
+// point at a line, or tab to it, and the song jumps there. Let go and it carries on
+const take = (e) => {
+  const line = e.target.closest('.spt-line')
+  if (!line || e.pointerType === 'touch') return
+  held = true
+  clearTimeout(timer)
+  if (lines[at] !== line) sing(lines.indexOf(line), 0.22)
+}
+const leave = (e) => {
+  if (e.pointerType === 'touch') return
+  held = false
+  wait(1.2)
+}
+song.addEventListener('pointerover', take)
+song.addEventListener('pointerout', leave)
+song.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) take(e) })
+song.addEventListener('focusout', leave)
+
+const label = () => button.setAttribute('aria-label', playing ? 'Pause' : 'Play')
+button.addEventListener('click', () => { playing = !playing; label(); wait(0.15) })
+
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; wait(1.6) }, { threshold: 0.2 }).observe(footer)
+
+label()
+button.hidden = false
+footer.dataset.on = ''
+</script>
+</body>
+</html>

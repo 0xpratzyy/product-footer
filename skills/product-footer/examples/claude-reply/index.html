@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude footer, a concept</title>
+<!-- A concept. Not made by Claude or Anthropic. Fonts: Source Serif 4 and Hanken Grotesk, both under the SIL Open Font License 1.1. -->
+<style>
+@font-face { font-family: "Cld Serif"; src: url("fonts/source-serif-4-latin.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "Cld Sans"; src: url("fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+
+/* a stand-in for the end of the page above */
+body { margin: 0; background: #fff; }
+.cld-page { box-sizing: border-box; min-height: 105vh; padding: 96px 24px; display: flex; align-items: flex-end; justify-content: center; font: 400 17px/1.6 "Cld Sans", Arial, sans-serif; color: #6b6960; }
+.cld-page p { margin: 0; }
+
+/* ---------------------------------------------------------------- footer */
+.cld {
+  --cld-paper: #f7f4ed; --cld-bubble: #e9dfcf; --cld-box: #fffefb; --cld-line: #dbd2c4;
+  --cld-ink: #1f1e1b; --cld-soft: #6d665c; --cld-clay: #b9532f;
+  container-type: inline-size; display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 0;
+  background: var(--cld-paper); color: var(--cld-ink);
+  font-family: "Cld Sans", Arial, sans-serif; font-size: 16px; font-weight: 400; font-style: normal; line-height: 1.5; letter-spacing: 0; word-spacing: 0; text-align: left; text-transform: none;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
+}
+.cld *, .cld *::before { box-sizing: border-box; }
+:where(.cld p) { margin: 0; }
+
+.cld a { color: inherit; text-decoration: none; }
+
+.cld-in { max-width: 872px; margin: 0 auto; padding: 60px 24px 24px; }
+.cld-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 52px; }
+.cld-name { font: 500 34px/1 "Cld Serif", Georgia, serif; letter-spacing: -.02em; }
+
+/* what you ask */
+.cld-ask { min-width: 52px; height: 52px; padding: 0 22px; border-radius: 18px; background: var(--cld-bubble); font-size: 19px; line-height: 52px; white-space: nowrap; }
+
+/* what you get back: the links are the words */
+.cld-say { margin-top: 36px; font: 400 min(40px, (100cqi - 48px) / 20.6)/1.5 "Cld Serif", Georgia, serif; letter-spacing: -.014em; color: var(--cld-soft); text-wrap: pretty; }
+.cld-say a {
+  color: var(--cld-ink); white-space: nowrap; border-radius: 4px;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .27em; text-decoration-skip-ink: none; text-decoration-color: #c0b3a0;
+  transition: color .18s, text-decoration-color .18s;
+}
+.cld-say a[data-live], .cld-say a:hover, .cld-say a:focus-visible { color: var(--cld-clay); text-decoration-color: currentColor; }
+
+/* the box you type in */
+.cld-box { display: flex; align-items: center; justify-content: space-between; height: 72px; margin-top: 44px; padding: 0 16px 0 24px; border: 1px solid var(--cld-line); border-radius: 22px; background: var(--cld-box); font-size: 19px; transition: border-color .18s; }
+.cld .cld-box { color: var(--cld-soft); }
+.cld-send { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--cld-clay); color: #fffefb; transition: transform .18s; }
+.cld-box[data-live], .cld-box:hover, .cld-box:focus-visible { border-color: #a89b87; }
+.cld .cld-box[data-live], .cld .cld-box:hover, .cld .cld-box:focus-visible { color: var(--cld-ink); }
+.cld-box[data-live] .cld-send, .cld-box:hover .cld-send, .cld-box:focus-visible .cld-send { transform: translateY(-2px); }
+
+.cld a:focus-visible { outline: 2px solid var(--cld-ink); outline-offset: 3px; }
+.cld-note { margin-top: 18px; font-size: 13px; line-height: 20px; text-align: center; color: var(--cld-soft); }
+
+/* phones: each thing the reply says gets its own lines */
+@container (max-width: 699px) {
+  .cld-in { padding: 40px 20px 20px; }
+  .cld-top { display: block; height: auto; }
+  .cld-name { font-size: 28px; }
+  .cld-ask { width: fit-content; height: 46px; margin: 24px 0 0 auto; padding: 0 17px; border-radius: 16px; font-size: 17px; line-height: 46px; }
+  .cld-say { margin-top: 22px; font-size: 25px; line-height: 40px; }
+  .cld-say span { display: block; }
+  .cld-say span + span { margin-top: 8px; }
+  .cld-say a { padding: 5px 0; }
+  .cld-box { height: 60px; margin-top: 26px; padding: 0 10px 0 18px; border-radius: 18px; font-size: 17px; }
+  .cld-note { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .cld *, .cld *::before { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="cld-page"><p>The end of the page.</p></div>
+
+<footer class="cld">
+  <div class="cld-in">
+    <div class="cld-top">
+      <p class="cld-name">Claude</p>
+      <p class="cld-ask">What’s down here?</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="cld-say">
+        <span>A few things.</span>
+        <span>Make something with <a href="https://claude.com/product/claude-code" data-ask="Can you help me build an app?">Claude Code</a>, <a href="https://claude.com/skills" data-ask="Can you learn new tricks?">Skills</a> or <a href="https://claude.com/features/artifacts" data-ask="Can you make me a game?">Artifacts</a>.</span>
+        <span>Check <a href="https://claude.com/pricing" data-ask="How much is it?">Pricing</a>, <a href="https://status.anthropic.com/" data-ask="Is it down, or is it just me?">Status</a> or the <a href="https://claude.com/changelog" data-ask="What’s new?">Changelog</a>.</span>
+        <span>If you’re stuck, try the <a href="https://support.claude.com/en/" data-ask="Help!">Support center</a>.</span>
+        <span>For the small print, read the <a href="https://www.anthropic.com/legal/privacy" data-ask="What happens to my chats?">Privacy policy</a>.</span>
+      </p>
+      <a class="cld-box" href="https://claude.ai" data-ask="Can I ask my own question?">Try Claude<span class="cld-send" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4.5M5 9.2l5-5 5 5"/></svg></span></a>
+    </nav>
+    <p class="cld-note">Concept. Not made by Anthropic.</p>
+  </div>
+</footer>
+
+<script type="module">
+// One rule: touch an answer and the bubble asks the question it answers.
+const foot = document.querySelector('.cld'), ask = foot.querySelector('.cld-ask');
+const links = [...foot.querySelectorAll('a[data-ask]')], FIRST = ask.textContent;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let live = null, typing = 0, waiting = 0, turn = -1, held = false, seen = false;
+
+function say(text, pace) {
+  clearTimeout(typing);
+  if (still.matches) { ask.textContent = text; return; }
+  let n = Math.min(2, text.length);
+  const step = () => { ask.textContent = text.slice(0, n); if (n++ < text.length) typing = setTimeout(step, pace); };
+  step();
+}
+function show(link, pace) {
+  if (link === live) return;
+  live?.removeAttribute('data-live');
+  live = link;
+  live?.setAttribute('data-live', '');
+  say(link ? link.dataset.ask : FIRST, pace);
+}
+// left alone, it asks them itself, slowly, and comes back to the first question at the end
+function wait(ms) {
+  clearTimeout(waiting);
+  if (!seen || held || still.matches) return;
+  waiting = setTimeout(() => {
+    turn = turn + 1 >= links.length ? -1 : turn + 1;
+    show(links[turn] ?? null, 45);
+    wait(5200);
+  }, ms);
+}
+function take(link) { held = true; clearTimeout(waiting); turn = links.indexOf(link); show(link, 16); }
+function leave() { if (!held) return; held = false; turn = -1; show(null, 16); wait(5200); }
+
+const linkOf = (e) => e.target.closest?.('a[data-ask]');
+foot.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const l = linkOf(e); if (l) take(l); });
+foot.addEventListener('pointerleave', leave);
+foot.addEventListener('focusin', (e) => { const l = linkOf(e); if (l) take(l); });
+foot.addEventListener('focusout', (e) => { if (!foot.contains(e.relatedTarget)) leave(); });
+
+new IntersectionObserver(([e]) => {
+  seen = e.isIntersecting;
+  if (seen) wait(3600);
+  else { clearTimeout(waiting); clearTimeout(typing); if (!held) { turn = -1; live?.removeAttribute('data-live'); live = null; ask.textContent = FIRST; } }
+}, { threshold: .35 }).observe(foot);
+</script>
+</body>
+</html>

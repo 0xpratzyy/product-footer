@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duolingo footer, a concept</title>
+<style>
+/* Nunito, SIL Open Font License 1.1, latin subset */
+@font-face { font-family: "Duo Nunito"; src: url("fonts/nunito-700-latin.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Duo Nunito"; src: url("fonts/nunito-900-latin.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+
+/* a stand-in for the end of the page above */
+body { margin: 0; background: #fff; }
+.duo-page { box-sizing: border-box; min-height: 105vh; padding: 96px 24px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; font: 700 18px/1.6 "Duo Nunito", ui-rounded, system-ui, sans-serif; color: #6b6b6b; }
+.duo-page p { margin: 0; max-width: 34em; }
+
+/* ---------------------------------------------------------------- footer */
+.duo {
+  --ink: #3c3c3c; --soft: #6b6b6b; --line: #e5e5e5;
+  --green: #58cc02; --lip: #46a302; --deep: #2f6f00;
+  --w: 110px; --h: 98px; --drop: 13px;          /* one button: face width, face height, how far it stands up */
+  --swing: 92px; --pad: 40px;                                /* how far the path winds */
+  --spring: linear(0, .35 9%, .86 20%, 1.17 31%, 1.24 38%, 1.17 46%, 1.01 58%, .95 67%, .95 74%, 1 90%, 1);
+  position: relative; display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 0;
+  background: #fff; color: var(--ink); border-top: 2px solid var(--line);
+  font-family: "Duo Nunito", ui-rounded, system-ui, sans-serif; font-size: 17px; font-weight: 700; font-style: normal; line-height: 1.3; letter-spacing: 0; text-align: left; text-transform: none;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+.duo *, .duo *::before { box-sizing: border-box; margin: 0; padding: 0; }
+.duo-in { position: relative; max-width: 1360px; height: 548px; margin: 0 auto; padding: 0 var(--pad); --side: calc(var(--pad) + ((100% - 2 * var(--pad)) / 9 - var(--w)) / 2); /* lines the words up with the first and last button */ }
+.duo-head { position: absolute; left: var(--side); top: 56px; }
+.duo-name { font-size: 44px; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+.duo-line { margin-top: 12px; font-size: 19px; color: var(--soft); }
+.duo-note { position: absolute; right: var(--side); bottom: 48px; font-size: 14px; color: var(--soft); }
+
+/* the path: every lesson sits a little higher or lower than the last */
+.duo-path { list-style: none; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); padding-top: 200px !important; }
+.duo-step { transform: translateY(calc(var(--y) * var(--swing))); }
+.duo-link { display: flex; flex-direction: column; align-items: center; width: max-content; max-width: 100%; margin: 0 auto !important; color: var(--ink); text-decoration: none; text-align: center; outline: 0; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.duo-key { position: relative; display: block; width: var(--w); height: calc(var(--h) + var(--drop)); transform-origin: 50% 100%; }
+.duo-key::before { content: ""; position: absolute; left: 0; bottom: 0; width: var(--w); height: var(--h); border-radius: 50%; background: var(--lip); }
+.duo-face { position: relative; width: var(--w); height: var(--h); border-radius: 50%; background: var(--green); display: grid; place-items: center; }
+.duo-key, .duo-face { transition: transform .55s var(--spring); }
+.duo-face svg { display: block; width: 56%; height: auto; overflow: visible; filter: drop-shadow(0 calc(var(--drop) / 3.6) 0 var(--lip)); }
+.duo-word { margin-top: 12px; }
+
+/* the one behaviour: touch a lesson and it squashes down flat, let go and it springs back */
+.duo-link:is(:focus-visible, :active) { --down: 1; }
+@media (hover: hover) { .duo-link:hover { --down: 1; } }
+.duo-key { transform: scale(calc(1 + var(--down, 0) * .06), calc(1 - var(--down, 0) * .07)); }
+.duo-face { transform: translateY(calc(var(--down, 0) * var(--drop))); }
+.duo-link:is(:hover, :focus-visible, :active) :is(.duo-key, .duo-face) { transition: transform .09s ease-out; }
+.duo-link:active .duo-key { transform: scale(1.1, .84); }
+.duo-link:is(:hover, :focus-visible) .duo-word { color: var(--deep); }
+.duo-link:focus-visible .duo-face { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* once, as the footer comes into view, someone walks the path */
+@media (prefers-reduced-motion: no-preference) {
+  .duo[data-walk] .duo-key { animation: duo-squash .8s calc(.3s + var(--i) * .18s) both; }
+  .duo[data-walk] .duo-face { animation: duo-sink .8s calc(.3s + var(--i) * .18s) both; }
+}
+@keyframes duo-squash { 0%, 100% { transform: none; } 0% { animation-timing-function: ease-out; } 20% { transform: scale(1.06, .93); animation-timing-function: var(--spring); } }
+@keyframes duo-sink { 0%, 100% { transform: none; } 0% { animation-timing-function: ease-out; } 20% { transform: translateY(var(--drop)); animation-timing-function: var(--spring); } }
+@media (prefers-reduced-motion: reduce) { .duo .duo-link :is(.duo-key, .duo-face) { transition: none; } }
+
+@media (max-width: 1180px) {
+  .duo { --w: 72px; --h: 65px; --drop: 9px; --swing: 74px; --pad: 20px; font-size: 15px; }
+  .duo-in { height: 470px; }
+  .duo-head { top: 44px; } .duo-name { font-size: 38px; }
+  .duo-note { bottom: 36px; }
+  .duo-path { padding-top: 186px !important; }
+}
+/* phones: the path runs down, the way it does in the app */
+@media (max-width: 760px) {
+  .duo { --w: 58px; --h: 51px; --drop: 7px; --swing: 60px; font-size: 17px; }
+  .duo-in { height: auto; padding: 30px 24px 26px; }
+  .duo-head, .duo-note { position: static; text-align: center; }
+  .duo-name { font-size: 34px; } .duo-line { margin-top: 8px; font-size: 17px; }
+  .duo-path { display: block; width: 300px; max-width: 100%; margin: 18px auto 14px !important; padding: 0 !important; }
+  .duo-step { transform: translateX(calc((var(--y) + 1) * var(--swing))); width: max-content; }
+  .duo-link { flex-direction: row; gap: 14px; padding: 3px 0; }
+  .duo-word { margin: 0; }
+}
+@media (max-width: 359px) { .duo { --swing: 44px; font-size: 16px; } }
+</style>
+</head>
+<body>
+
+<div class="duo-page"><p>A stand-in for the end of the page above.</p></div>
+
+<footer class="duo">
+  <div class="duo-in">
+    <div class="duo-head">
+      <p class="duo-name">Duolingo</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="duo-path" role="list">
+        <li class="duo-step" style="--i:0;--y:0"><a class="duo-link" href="https://www.duolingo.com/courses"><span class="duo-key" aria-hidden="true"><span class="duo-face"><svg viewBox="0 0 48 48"><path d="M24 7.500 29 17.800 40.300 19.300 32 27.200 34.100 38.400 24 32.900 13.900 38.400 16 27.200 7.700 19.300 19 17.800Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg></span></span><span class="duo-word">Courses</span></a></li>
+        <li class="duo-step" style="--i:1;--y:.707"><a class="duo-link" href="https://podcast.duolingo.com/"><span class="duo-key" aria-hidden="true"><span class="duo-face"><svg viewBox="0 0 48 48"><path d="M9 28v-4a15 15 0 0 1 30 0v4" fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round"/><rect x="4" y="24" width="12" height="18" rx="5.500" fill="#fff"/><rect x="32" y="24" width="12" height="18" rx="5.500" fill="#fff"/></svg></span></span><span class="duo-word">Podcast</span></a></li>
+        <li class="duo-step" style="--i:2;--y:1"><a class="duo-link" href="https://blog.duolingo.com/"><span class="duo-key" aria-hidden="true"><span class="duo-face"><svg viewBox="0 0 48 48"><g transform="rotate(45 24 24)"><path d="M16.500 9V5a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v4Z" fill="#fff"/><path d="M16.500 12.500h15V34L24 46.500 16.500 34Z" fill="#fff" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></g></svg></span></span><span class="duo-word">Blog</span></a></li>
+        <li class="duo-step" style="--i:3;--y:.707"><a class="duo-link" href="https://store.duolingo.com/"><span class="duo-key" aria-hidden="true"><span class="duo-face"><svg viewBox="0 0 48 48"><path d="M3.500 21v-2.500A11.500 11.500 0 0 1 15 7h18a11.500 11.500 0 0 1 11.500 11.500V21Z" fill="#fff"/><path d="M3.500 24.500h41V37a4.500 4.500 0 0 1-4.500 4.500H8A4.500 4.500 0 0 1 3.500 37Z" fill="#fff"/><rect x="17.500" y="16.500" width="13" height="15" rx="4.500" fill="#fff" stroke="var(--green)" stroke-width="3.500"/><circle cx="24" cy="24" r="2.300" fill="var(--green)"/></svg></span></span><span class="duo-word">Store</span></a></li>
+        <li class="duo-step" style="--i:4;--y:0"><a class="duo-link" href="https://research.duolingo.com/"><span class="duo-key" aria-hidden="true"><span class="duo-face"><svg viewBox="0 0 48 48"><circle cx="20.500" cy="20.500" r="13" fill="none" stroke="#fff" stroke-width="6"/><path d="m31 31 9.500 9.500" stroke="#fff" stroke-width="7.500" stroke-linecap="round"/></svg></span></span><span class="duo-word">Research</span></a></li>
+        <li class="duo-step" style="--i:5;--y:-.707"><a class="duo-link" href="https://careers.duolingo.com/#careers"><span class="duo-key" aria-hidden="true"><span class="duo-face"><svg viewBox="0 0 48 48"><path d="M16.500 14v-3.500a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4V14" fill="none" stroke="#fff" stroke-width="4.800"/><rect x="3.500" y="12.500" width="41" height="29" rx="5.500" fill="#fff"/><path d="M3 25.500h15M30 25.500h15" stroke="var(--green)" stroke-width="3.500"/><rect x="19.700" y="21.500" width="8.600" height="8" rx="2.500" fill="var(--green)"/></svg></span></span><span class="duo-word">Careers</span></a></li>
+        <li class="duo-step" style="--i:6;--y:-1"><a class="duo-link" href="https://www.duolingo.com/help"><span class="duo-key" aria-hidden="true"><span class="duo-face"><svg viewBox="0 0 48 48"><path d="M15 16.500a9 9 0 1 1 13.500 7.800c-3 1.700-4.500 3.200-4.500 6.200" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="24" cy="41" r="4.200" fill="#fff"/></svg></span></span><span class="duo-word">Duolingo FAQs</span></a></li>
+        <li class="duo-step" style="--i:7;--y:-.707"><a class="duo-link" href="https://www.duolingo.com/terms"><span class="duo-key" aria-hidden="true"><span class="duo-face"><svg viewBox="0 0 48 48"><rect x="9" y="4" width="30" height="40" rx="5" fill="#fff"/><path d="M17 15h14M17 24h14M17 33h7" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/></svg></span></span><span class="duo-word">Terms</span></a></li>
+        <li class="duo-step" style="--i:8;--y:0"><a class="duo-link" href="https://www.duolingo.com/privacy"><span class="duo-key" aria-hidden="true"><span class="duo-face"><svg viewBox="0 0 48 48"><path d="M15 22v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#fff" stroke-width="5.500"/><rect x="8" y="20" width="32" height="24" rx="6" fill="#fff"/><path d="M24 30v5" stroke="var(--green)" stroke-width="5" stroke-linecap="round"/></svg></span></span><span class="duo-word">Privacy</span></a></li>
+      </ul>
+    </nav>
+    <p class="duo-note">Concept. Not made by Duolingo.</p>
+  </div>
+</footer>
+
+<script type="module">
+// The press is all CSS. This only walks the path once each time the footer comes into view.
+const duo = document.querySelector('.duo');
+const rest = () => duo.removeAttribute('data-walk');
+const last = duo.querySelector('.duo-step:last-child .duo-face');
+let away = true;
+new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) { away = true; rest(); }
+  else if (away && e.intersectionRatio >= 0.5) { away = false; duo.setAttribute('data-walk', ''); }
+}, { threshold: [0, 0.5] }).observe(duo);
+last.addEventListener('animationend', rest);
+duo.addEventListener('pointerover', (e) => { if (e.target.closest('.duo-link')) rest(); });   // the visitor takes over
+duo.addEventListener('focusin', rest);
+duo.addEventListener('touchstart', () => {}, { passive: true });                              // lets :active answer a finger on iOS
+</script>
+</body>
+</html>
