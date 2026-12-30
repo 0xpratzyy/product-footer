@@ -3,13 +3,5 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "node site/build.mjs",
-  "outputDirectory": "site/dist",
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "product-footer.vercel.app" }],
-      "destination": "https://onlyfooters.vercel.app/:path*",
-      "permanent": false
-    }
-  ]
+  "outputDirectory": "site/dist"
 }
