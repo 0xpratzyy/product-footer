@@ -5,7 +5,7 @@ import { dirname, join, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { examples } from './src/examples.mjs'
 
-const HOME = 'https://0xpratzyy.github.io/product-footer/' // link previews need the whole address
+const HOME = 'https://product-footer.vercel.app/' // link previews need the whole address
 const site = dirname(fileURLToPath(import.meta.url)), src = join(site, 'src'), dist = join(site, 'dist')
 const shipped = join(site, '../skills/product-footer/examples')
 rmSync(dist, { recursive: true, force: true })

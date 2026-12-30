@@ -2,7 +2,7 @@
 
 **Your footer could be anyone's. This skill makes one only your product could have.**
 
-**[See it work](https://0xpratzyy.github.io/product-footer/)**: six footers, a slot machine, and one we broke on purpose.
+**[See it work](https://product-footer.vercel.app/)**: six footers, a slot machine, and one we broke on purpose.
 
 ![Plain link columns turn into a video editor's timeline, then into other products' footers](docs/demo.gif)
 
@@ -47,7 +47,7 @@ I like this footer [screenshot]. Do for us what it does for them.
 | [Claude Wrapped](skills/product-footer/examples/claude-wrapped-story/index.html) | its story cards, and a seven-letter word | a card in the story |
 | [Orangepost](skills/product-footer/examples/orangepost-warmup/index.html) | a default setting in the code | a day of sending |
 
-Refs is live on [refs.video](https://refs.video). The others were made as examples and aren't on those products' sites. Clone the repo to open them, or see them live on [the site](https://0xpratzyy.github.io/product-footer/). Claude Wrapped is fan-made and not affiliated with Anthropic.
+Refs is live on [refs.video](https://refs.video). The others were made as examples and aren't on those products' sites. Clone the repo to open them, or see them live on [the site](https://product-footer.vercel.app/). Claude Wrapped is fan-made and not affiliated with Anthropic.
 
 ## What it does
 
